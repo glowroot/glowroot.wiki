@@ -8,6 +8,7 @@ The Glowroot binary distribution includes the following third party software:
 | [ASM](http://asm.ow2.org)                                                  | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
 | [Bootstrap](http://getbootstrap.com)                                       | [MIT](http://opensource.org/licenses/MIT)                   |
 | [bootstrap-datepicker](https://github.com/eternicode/bootstrap-datepicker) | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
+| [es5-shim](https://github.com/es-shims/es5-shim)                           | [MIT](http://opensource.org/licenses/MIT)                   |
 | [excanvas](https://code.google.com/p/explorercanvas/)                      | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Flot](http://www.flotcharts.org)                                          | [MIT](http://opensource.org/licenses/MIT)                   |
 | [Guava](http://code.google.com/p/guava-libraries/)                         | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
