@@ -14,6 +14,7 @@ The Glowroot binary distribution includes the following third party software:
 | [Guava](http://code.google.com/p/guava-libraries/)                         | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [H2](http://www.h2database.com)                                            | [EPL 1.0](http://opensource.org/licenses/EPL-1.0)           |
 | [handlebars](http://handlebarsjs.com)                                      | [MIT](http://opensource.org/licenses/MIT)                   |
+| [Immutables](http://immutables.github.io)                                  | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Jackson](https://github.com/FasterXML/jackson)                            | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [jQuery](http://jquery.com)                                                | [MIT](http://opensource.org/licenses/MIT)                   |
 | [jQuery Mouse Wheel](https://github.com/brandonaaron/jquery-mousewheel)    | [MIT](http://opensource.org/licenses/MIT)               |
