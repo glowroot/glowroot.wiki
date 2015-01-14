@@ -15,10 +15,11 @@ The Glowroot binary distribution includes the following third party software:
 | [Guava](https://github.com/google/guava)                                   | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [H2](http://www.h2database.com)                                            | [EPL 1.0](http://opensource.org/licenses/EPL-1.0)           |
 | [handlebars](http://handlebarsjs.com)                                      | [MIT](http://opensource.org/licenses/MIT)                   |
+| [HdrHistogram](http://hdrhistogram.github.io/HdrHistogram)                 | [BSD 2-Clause](http://opensource.org/licenses/BSD-2-Clause) |
 | [Immutables](http://immutables.github.io)                                  | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Jackson](https://github.com/FasterXML/jackson)                            | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [jQuery](http://jquery.com)                                                | [MIT](http://opensource.org/licenses/MIT)                   |
-| [jQuery Mouse Wheel](https://github.com/brandonaaron/jquery-mousewheel)    | [MIT](http://opensource.org/licenses/MIT)               |
+| [jQuery Mouse Wheel](https://github.com/brandonaaron/jquery-mousewheel)    | [MIT](http://opensource.org/licenses/MIT)                   |
 | [Logback](http://logback.qos.ch)                                           | [EPL 1.0](http://opensource.org/licenses/EPL-1.0)           |
 | [Moment.js](http://momentjs.com)                                           | [MIT](http://opensource.org/licenses/MIT)                   |
 | [Node Stackvis](https://github.com/davepacheco/node-stackvis)              | [MIT](http://opensource.org/licenses/MIT)                   |
