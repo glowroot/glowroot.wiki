@@ -7,7 +7,7 @@ The Glowroot binary distribution includes the following third party software:
 | [AngularUI Router](https://github.com/angular-ui/ui-router)                | [MIT](http://opensource.org/licenses/MIT)                   |
 | [ASM](http://asm.ow2.org)                                                  | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
 | [Bootstrap](http://getbootstrap.com)                                       | [MIT](http://opensource.org/licenses/MIT)                   |
-| [bootstrap-datepicker](https://github.com/eternicode/bootstrap-datepicker) | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
+| [bootstrap-datetimepicker](http://eonasdan.github.io/bootstrap-datetimepicker) | [MIT](http://opensource.org/licenses/MIT)               |
 | [D3](http://d3js.org)                                                      | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
 | [Flot](http://www.flotcharts.org)                                          | [MIT](http://opensource.org/licenses/MIT)                   |
 | [Flot Tooltip](https://github.com/krzysu/flot.tooltip)                     | [MIT](http://opensource.org/licenses/MIT)                   |
