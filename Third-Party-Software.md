@@ -28,5 +28,6 @@ The Glowroot binary distribution includes the following third party software:
 | [Netty](http://netty.io)                                                       | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Ning Compress](http://github.com/ning/compress)                               | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Open Sans Font](http://www.google.com/fonts/specimen/Open+Sans)               | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
+| [SequelJS](https://github.com/camilojd/sequeljs)                               | [MIT](http://opensource.org/licenses/MIT)                   |
 | [SLF4J](http://www.slf4j.org)                                                  | [MIT](http://opensource.org/licenses/MIT)                   |
 | [spin.js](http://fgnass.github.com/spin.js/)                                   | [MIT](http://opensource.org/licenses/MIT)                   |
