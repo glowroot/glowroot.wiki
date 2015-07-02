@@ -31,3 +31,4 @@ The Glowroot binary distribution includes the following third party software:
 | [SequelJS](https://github.com/camilojd/sequeljs)                               | [MIT](http://opensource.org/licenses/MIT)                   |
 | [SLF4J](http://www.slf4j.org)                                                  | [MIT](http://opensource.org/licenses/MIT)                   |
 | [spin.js](http://fgnass.github.com/spin.js/)                                   | [MIT](http://opensource.org/licenses/MIT)                   |
+| [ZeroClipboard](http://zeroclipboard.org)                                      | [MIT](http://opensource.org/licenses/MIT)                   |
