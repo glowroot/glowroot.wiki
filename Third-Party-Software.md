@@ -16,6 +16,7 @@ The Glowroot binary distribution includes the following third party software:
 | [Flot Tooltip](https://github.com/krzysu/flot.tooltip)                           | [MIT](http://opensource.org/licenses/MIT)                   |
 | [Font Awesome](https://github.com/FortAwesome/Font-Awesome)                      | [SIL Open Font License 1.1](http://scripts.sil.org/OFL) (font), [MIT](http://opensource.org/licenses/MIT) (code)             |
 | [gRPC](https://github.com/grpc/grpc-java)                                        | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
+| [Gson](https://github.com/google/gson)                                           | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Guava](https://github.com/google/guava)                                         | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [H2](http://www.h2database.com)                                                  | [EPL 1.0](http://opensource.org/licenses/EPL-1.0)           |
 | [handlebars](https://github.com/wycats/handlebars.js)                            | [MIT](http://opensource.org/licenses/MIT)                   |
