@@ -5,6 +5,8 @@ The Glowroot binary distribution includes the following third party software:
 | [AngularJS](https://github.com/angular/angular.js)                               | [MIT](http://opensource.org/licenses/MIT)                   |
 | [AngularUI Bootstrap](https://github.com/angular-ui/bootstrap)                   | [MIT](http://opensource.org/licenses/MIT)                   |
 | [AngularUI Router](https://github.com/angular-ui/ui-router)                      | [MIT](http://opensource.org/licenses/MIT)                   |
+| [Apache Commons BeanUtils](http://commons.apache.org/proper/commons-beanutils)   | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
+| [Apache Shiro](http://shiro.apache.org)                                          | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [ASM](http://asm.ow2.org)                                                        | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
 | [Bootstrap](https://github.com/twbs/bootstrap)                                   | [MIT](http://opensource.org/licenses/MIT)                   |
 | [bootstrap-datetimepicker](https://github.com/Eonasdan/bootstrap-datetimepicker) | [MIT](http://opensource.org/licenses/MIT)                   |
