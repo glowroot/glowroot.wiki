@@ -1,4 +1,4 @@
-## Install the central collector
+## Installation
 
 1. Download and unzip [glowroot-server-0.9.1-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.1/glowroot-server-0.9.1-dist.zip)
 
@@ -12,9 +12,9 @@ The central UI will be available at [http://localhost:4000](http://localhost:400
 
 The central collector will listen for HTTP/2 connections from glowroot agents on port 8081 (port is configurable in glowroot-server.properties)
 
-## Configure each glowroot agent to send data to the central collector
+## Configure glowroot agents to send data to the central collector
 
-Create a file named `glowroot.properties` in the same directory as glowroot.jar:
+Create a file named `glowroot.properties` in the glowroot agent directory (the same directory where glowroot.jar resides):
 
 ```
 agent.id=
@@ -22,6 +22,8 @@ collector.host=
 collector.port=
 ```
 
-`agent.id` defaults to the hostname where the agent is running, and is used when displaying the agent's data in the central UI
+where
 
-`collector.host` and `collector.port` must be set to the hostname (or IP address) and port where the central collector is listening
+* `agent.id` defaults to the hostname where the agent is running, and is used when displaying the agent's data in the central UI
+
+* `collector.host` and `collector.port` must be set to the hostname (or IP address) and port where the central collector is listening
