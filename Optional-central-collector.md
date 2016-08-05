@@ -1,4 +1,4 @@
-## Install the central collector / central UI
+## Install the central collector
 
 1. Download and unzip [glowroot-server-0.9.1-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.1/glowroot-server-0.9.1-dist.zip)
 
