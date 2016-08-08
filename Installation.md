@@ -1,0 +1,10 @@
+1. Download and unzip [glowroot-0.9.1-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.1/glowroot-0.9.1-dist.zip)
+2. Add `-javaagent:path/to/glowroot.jar` to your JVM args
+3. Start your application
+4. Point your browser to `http://localhost:4000`
+
+## Optional post-installation steps:
+
+* By default, the Glowroot UI binds to `127.0.0.1` and is only accessible from localhost. If you wish to access the Glowroot UI from remote machines, change the bind address to `0.0.0.0` under Glowroot UI > Configuration > Web. Alternatively, the bind address can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after this file is created on first startup.
+* The port that the Glowroot UI listens on can be configured under Glowroot UI > Configuration > Web. Alternatively, the port can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after this file is created on first startup.
+* Authentication for the Glowroot UI can be configured under Glowroot UI > Configuration > Users/Roles
