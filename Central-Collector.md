@@ -1,3 +1,8 @@
+## Requirements
+
+* Cassandra 2.1 or later
+* Java 8 for running the central collector (Glowroot agents can still be running under Java 6+)
+
 ## Installation
 
 1. Download and unzip [glowroot-server-0.9.1-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.1/glowroot-server-0.9.1-dist.zip)
