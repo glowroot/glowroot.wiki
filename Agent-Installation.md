@@ -1,3 +1,9 @@
+## Requirements
+
+* Java 6+
+
+## Installation
+
 1. Download and unzip [glowroot-0.9.1-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.1/glowroot-0.9.1-dist.zip)
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM args
 3. Start your application
