@@ -1,9 +1,9 @@
 ## Requirements
 
-* Java 8 for running the central collector (Glowroot agents can still be running under Java 6+)
+* Java 8 for running the central collector itself (agents can still be running under Java 6+)
 * Cassandra 2.1 or later
 
-## Installation
+## Install central collector
 
 1. Download and unzip [glowroot-server-0.9.1-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.1/glowroot-server-0.9.1-dist.zip)
 
@@ -15,11 +15,15 @@
 
 The central UI will be available at [http://localhost:4000](http://localhost:4000)
 
-The central collector will listen for HTTP/2 connections from glowroot agents on port 8081 (port is configurable in glowroot-server.properties)
+The central collector will listen for HTTP/2 connections from agents on port 8081 (port is configurable in glowroot-server.properties)
 
-## Configure glowroot agents to send data to the central collector
+## Install agents
 
-Create a file named `glowroot.properties` in the glowroot agent directory (the same directory where glowroot.jar resides):
+1. Download and unzip [glowroot-0.9.1-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.1/glowroot-0.9.1-dist.zip)
+
+2. Add `-javaagent:path/to/glowroot.jar` to your application's JVM arguments
+
+Create a file named `glowroot.properties` in the agent directory (the same directory where glowroot.jar resides):
 
 ```
 agent.id=
