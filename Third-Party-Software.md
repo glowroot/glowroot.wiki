@@ -21,7 +21,6 @@ The Glowroot binary distribution includes the following third party software:
 | [H2](http://www.h2database.com)                                                  | [EPL 1.0](http://opensource.org/licenses/EPL-1.0)           |
 | [handlebars](https://github.com/wycats/handlebars.js)                            | [MIT](http://opensource.org/licenses/MIT)                   |
 | [HdrHistogram](https://github.com/HdrHistogram/HdrHistogram)                     | [BSD 2-Clause](http://opensource.org/licenses/BSD-2-Clause) |
-| [HPACK](https://github.com/twitter/hpack)                                        | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Immutables](https://github.com/immutables/immutables)                           | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Jackson](https://github.com/FasterXML/jackson)                                  | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Janino](https://github.com/aunkrig/janino)                                      | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
