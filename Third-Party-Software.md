@@ -23,7 +23,6 @@ The Glowroot binary distribution includes the following third party software:
 | [HdrHistogram](https://github.com/HdrHistogram/HdrHistogram)                     | [BSD 2-Clause](http://opensource.org/licenses/BSD-2-Clause) |
 | [Immutables](https://github.com/immutables/immutables)                           | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Jackson](https://github.com/FasterXML/jackson)                                  | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
-| [Janino](https://github.com/aunkrig/janino)                                      | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
 | [JavaMail](https://javamail.java.net)                                            | [CDDL 1.0](http://opensource.org/licenses/CDDL-1.0)         |
 | [jQuery](https://github.com/jquery/jquery)                                       | [MIT](http://opensource.org/licenses/MIT)                   |
 | [jQuery Mouse Wheel](https://github.com/brandonaaron/jquery-mousewheel)          | [MIT](http://opensource.org/licenses/MIT)                   |
