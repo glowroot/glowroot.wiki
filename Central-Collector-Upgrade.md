@@ -1,4 +1,4 @@
-## Upgrade steps
+Upgrade steps:
 
 1. Make a copy of your `glowroot-server.properties`
 
