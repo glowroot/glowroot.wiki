@@ -1,4 +1,4 @@
-## Upgrade Central Collector
+## Upgrade steps
 
 1. Make a copy of your `glowroot-server.properties`
 
