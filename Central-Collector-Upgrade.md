@@ -1,5 +1,3 @@
-Upgrade steps:
-
 1. Make a copy of your `glowroot-server.properties`
 
 2. Stop your Glowroot server
