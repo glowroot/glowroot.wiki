@@ -5,7 +5,7 @@
 
 ## Install central collector
 
-1. Download and unzip [glowroot-server-0.9.4-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.1/glowroot-server-0.9.4-dist.zip)
+1. Download and unzip [glowroot-server-0.9.4-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.4/glowroot-server-0.9.4-dist.zip)
 
 2. Configure the Cassandra connection in `glowroot-server/glowroot-server.properties`
 
