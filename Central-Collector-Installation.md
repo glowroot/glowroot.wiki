@@ -5,21 +5,21 @@
 
 ## Install central collector
 
-1. Download and unzip [glowroot-server-0.9.5-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.5/glowroot-server-0.9.5-dist.zip)
+1. Download and unzip [glowroot-central-0.9.6-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.6/glowroot-central-0.9.6-dist.zip)
 
-2. Configure the Cassandra connection in `glowroot-server/glowroot-server.properties`
+2. Configure the Cassandra connection in `glowroot-central/glowroot-central.properties`
 
-3. The first time glowroot-server connects to Cassandra it will create the keyspace and schema
+3. The first time glowroot-central connects to Cassandra it will create the keyspace and schema
 
-4. From inside the glowroot-server directory, run `java -jar glowroot-server.jar`
+4. From inside the glowroot-central directory, run `java -jar glowroot-central.jar`
 
 The central UI will be available at [http://localhost:4000](http://localhost:4000)
 
-The central collector will listen for HTTP/2 connections from agents on port 8081 (port is configurable in glowroot-server.properties)
+The central collector will listen for HTTP/2 connections from agents on port 8081 (port is configurable in glowroot-central.properties)
 
 ## Install agents
 
-1. Download and unzip [glowroot-0.9.5-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.5/glowroot-0.9.5-dist.zip)
+1. Download and unzip [glowroot-0.9.6-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.6/glowroot-0.9.6-dist.zip)
 
 2. Add `-javaagent:path/to/glowroot.jar` to your application's JVM arguments
 
@@ -27,6 +27,7 @@ Create a file named `glowroot.properties` in the agent directory (the same direc
 
 ```
 agent.id=
+agent.rollup=
 collector.host=
 collector.port=
 ```
@@ -34,5 +35,7 @@ collector.port=
 where
 
 * `agent.id` defaults to the hostname where the agent is running, and is used when displaying the agent's data in the central UI
+
+* `agent.rollup` is optional and specifies a parent rollup across multiple agents, e.g. to view data aggregated across multiple agents in a clustered app (in addition to viewing agent-specific data)
 
 * `collector.host` and `collector.port` must be set to the hostname (or IP address) and port where the central collector is listening
