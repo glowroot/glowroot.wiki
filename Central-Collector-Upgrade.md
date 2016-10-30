@@ -6,7 +6,7 @@
 
 1. Make a copy of your `glowroot-central.properties`
 
-2. Stop your Glowroot server
+2. Stop Glowroot Central
 
 3. Unzip the new `glowroot-central-<version>-dist.zip` on top of your existing `glowroot-central` folder (replacing the existing glowroot-central.jar, glowroot-central.properties, LICENSE and NOTICE files)
 
