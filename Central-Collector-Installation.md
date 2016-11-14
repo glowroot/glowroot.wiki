@@ -5,7 +5,7 @@
 
 ## Install central collector
 
-1. Download and unzip [glowroot-central-0.9.6-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.6/glowroot-central-0.9.6-dist.zip)
+1. Download and unzip [glowroot-central-0.9.7-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.7/glowroot-central-0.9.7-dist.zip)
 
 2. Configure the Cassandra connection in `glowroot-central/glowroot-central.properties`
 
@@ -19,7 +19,7 @@ The central collector will listen for HTTP/2 connections from agents on port 808
 
 ## Install agents
 
-1. Download and unzip [glowroot-0.9.6-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.6/glowroot-0.9.6-dist.zip)
+1. Download and unzip [glowroot-0.9.7-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.7/glowroot-0.9.7-dist.zip)
 
 2. Add `-javaagent:path/to/glowroot.jar` to your application's JVM arguments
 
@@ -27,7 +27,7 @@ Create a file named `glowroot.properties` in the agent directory (the same direc
 
 ```
 agent.id=
-agent.rollup=
+agent.rollup.id=
 collector.host=
 collector.port=
 ```
@@ -36,6 +36,6 @@ where
 
 * `agent.id` defaults to the hostname where the agent is running, and is used when displaying the agent's data in the central UI
 
-* `agent.rollup` is optional and specifies a parent rollup across multiple agents, e.g. to view data aggregated across multiple agents in a clustered app (in addition to viewing agent-specific data)
+* `agent.rollup.id` is optional and specifies a parent rollup across multiple agents, e.g. to view data aggregated across multiple agents in a clustered app (in addition to viewing agent-specific data)
 
 * `collector.host` and `collector.port` must be set to the hostname (or IP address) and port where the central collector is listening
