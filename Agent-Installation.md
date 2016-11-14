@@ -4,7 +4,7 @@
 
 ## Installation
 
-1. Download and unzip [glowroot-0.9.6-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.6/glowroot-0.9.6-dist.zip)
+1. Download and unzip [glowroot-0.9.7-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.7/glowroot-0.9.7-dist.zip)
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM args
 3. Start your application
 4. Point your browser to `http://localhost:4000`
