@@ -6,7 +6,7 @@
 
 1. Download and unzip [glowroot-0.9.7-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.7/glowroot-0.9.7-dist.zip)
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM arguments
-3. The user running the JVM needs write access to the glowroot folder
+3. Check that the user running the JVM has write access to the glowroot folder
 4. Start your application
 5. Point your browser to `http://localhost:4000`
 
