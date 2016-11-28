@@ -23,6 +23,8 @@ The central collector will listen for HTTP/2 connections from agents on port 808
 
 2. Add `-javaagent:path/to/glowroot.jar` to your application's JVM arguments
 
+3. Check that the user account that runs the JVM has write access to the glowroot folder
+
 Create a file named `glowroot.properties` in the agent directory (the same directory where glowroot.jar resides):
 
 ```
