@@ -1,4 +1,4 @@
-Tips for adding `-javaagent:path/to/glowroot.jar` to your application server's JVM args:
+Tips for adding `-javaagent:path/to/glowroot.jar` to your application server's JVM args.
 
 ## Jetty 9.x
 
