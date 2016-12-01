@@ -40,4 +40,4 @@ where
 
 * `agent.rollup.id` is optional and specifies a parent rollup across multiple agents, e.g. to view data aggregated across multiple agents in a clustered app (in addition to viewing agent-specific data)
 
-* `collector.host` and `collector.port` must be set to the hostname (or IP address) and port where the central collector is listening
+* `collector.host` and `collector.port` must be set to the hostname (or IP address) and the grpc port where the central collector is listening
