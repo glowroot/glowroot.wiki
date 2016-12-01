@@ -8,3 +8,14 @@ Add these lines to `start.ini`
 --exec
 -javaagent:/path/to/glowroot/glowroot.jar
 ```
+
+## TODO
+
+Tips for
+
+* Tomcat
+* TomEE
+* JBoss EAP
+* Wildfly
+* Jetty (other versions)
+* Glassfish
