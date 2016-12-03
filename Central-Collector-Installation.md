@@ -36,8 +36,8 @@ collector.port=
 
 where
 
-* `agent.id` defaults to the hostname where the agent is running, and is used when displaying the agent's data in the central UI
+* `agent.id` defaults to the hostname where the agent is running. It can be set to any text, and should be unique across all agents. This is also the default display name for the agent in the central UI. The display name for the agent can be modified later in the central UI if needed, without affecting the `agent.id` which is used for storing and querying the agent's data.
 
-* `agent.rollup.id` is optional and specifies a parent rollup across multiple agents, e.g. to view data aggregated across multiple agents in a clustered app (in addition to viewing agent-specific data)
+* `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without affecting the `agent.rollup.id` which is used for storing and querying the roll up data.
 
 * `collector.host` and `collector.port` must be set to the hostname (or IP address) and the grpc port where the central collector is listening
