@@ -1,4 +1,4 @@
-The Glowroot agent binary distribution includes the following third party software:
+The Glowroot binary distribution includes the following third party software:
 
 | Software                                                                         | License                                                     |
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------- |
