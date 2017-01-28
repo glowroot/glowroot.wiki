@@ -4,12 +4,14 @@ The Glowroot binary distribution includes the following third party software:
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | [AngularJS](https://github.com/angular/angular.js)                               | [MIT](http://opensource.org/licenses/MIT)                   |
 | [AngularUI Bootstrap](https://github.com/angular-ui/bootstrap)                   | [MIT](http://opensource.org/licenses/MIT)                   |
+| [AngularUI UI.CodeMirror](https://github.com/angular-ui/ui-codemirror)           | [MIT](http://opensource.org/licenses/MIT)                   |
 | [AngularUI Router](https://github.com/angular-ui/ui-router)                      | [MIT](http://opensource.org/licenses/MIT)                   |
 | [AngularUI Select](https://github.com/angular-ui/ui-select)                      | [MIT](http://opensource.org/licenses/MIT)                   |
 | [ASM](http://asm.ow2.org)                                                        | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
 | [Bootstrap](https://github.com/twbs/bootstrap)                                   | [MIT](http://opensource.org/licenses/MIT)                   |
 | [bootstrap-datetimepicker](https://github.com/Eonasdan/bootstrap-datetimepicker) | [MIT](http://opensource.org/licenses/MIT)                   |
 | [bootstrap-select](https://github.com/silviomoreto/bootstrap-select)             | [MIT](http://opensource.org/licenses/MIT)                   |
+| [CodeMirror](https://github.com/codemirror/CodeMirror)                           | [MIT](http://opensource.org/licenses/MIT)                   |
 | [D3](https://github.com/mbostock/d3)                                             | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
 | [d3-flame-graph](https://github.com/spiermar/d3-flame-graph)                     | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [d3.tip](https://github.com/Caged/d3-tip)                                        | [MIT](http://opensource.org/licenses/MIT)                   |
