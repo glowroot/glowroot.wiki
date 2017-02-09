@@ -13,7 +13,8 @@ Open Management Console
 go to servers > WebSphere application servers > Application servers
 chooose the appropiate application servers
 click on : 
-```Java and Process Management > Process definition >  Java Virtual Machine
+```
+Java and Process Management > Process definition >  Java Virtual Machine
 ```
 add 
 ```
