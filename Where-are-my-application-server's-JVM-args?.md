@@ -1,6 +1,64 @@
-Tips for adding `-javaagent:path/to/glowroot.jar` to your application server's JVM args.
+Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application server's JVM args.
 
-## Jetty 9.x
+
+* [JBoss EAP 7](#jboss-eap-7)
+* [Jetty 9](#jetty-9)
+* [WebSphere 8](#websphere-8)
+
+
+# JBoss EAP 7
+
+## Standalone server
+
+Add `-javaagent:/path/to/glowroot/glowroot.jar` to the existing `JAVA_OPTS` environment variable in the file `JBOSS_HOME/bin/standalone.conf` (Linux) or `JBOSS_HOME/bin/standalone.conf.bat` (Windows), e.g.
+
+<pre><code>    ...
+    JAVA_OPTS="<b>-javaagent:/path/to/glowroot/glowroot.jar</b> -Xms1303m -Xmx1303m ..."
+    ...
+</code></pre>
+
+## Domain server
+
+Add `-javaagent:/path/to/glowroot/glowroot.jar` to the existing `jvm-options` in `JBOSS_HOME/domain/configuration/host.xml`, e.g.
+
+<pre><code>    ...
+    &lt;jvms&gt;
+        &lt;jvm name="default"&gt;
+            &lt;heap size="64m" max-size="256m"/&gt;
+            &lt;jvm-options&gt;
+                &lt;option value="-server"/&gt;
+                <b>&lt;option value="-javaagent:/path/to/glowroot/glowroot.jar"/&gt;</b>
+                &lt;option value="-XX:MetaspaceSize=96m"/&gt;
+                &lt;option value="-XX:MaxMetaspaceSize=256m"/&gt;
+            &lt;/jvm-options&gt;
+        &lt;/jvm&gt;
+    &lt;/jvms&gt;
+    ...
+</code></pre>
+
+If you are running multiple managed servers on a single host, you will need to add `glowroot.agent.id` to the `system-properties` for each `server`, e.g.
+
+<pre><code>    ...
+    &lt;servers&gt;
+        &lt;server name="server-one" group="main-server-group"&gt;
+            <b>&lt;system-properties&gt;  
+                &lt;property name="glowroot.agent.id" value="..."/&gt;  
+            &lt;/system-properties&gt;</b>
+        &lt;/server&gt;
+        &lt;server name="server-two" group="main-server-group"&gt;
+            &lt;socket-bindings port-offset="150"/&gt;
+            <b>&lt;system-properties&gt;  
+                &lt;property name="glowroot.agent.id" value="..."/&gt;  
+            &lt;/system-properties&gt;</b>
+        &lt;/server&gt;
+    &lt;/servers&gt;
+    ...
+</code></pre>
+
+The specified `glowroot.agent.id` value (which must be unique) is used to create a subdirectory under the glowroot directory, as each JVM process needs its own local glowroot config and local glowroot log file. Also, if reporting to the central collector, the `glowroot.properties` file is shared by the multiple managed servers, and so the specified `glowroot.agent.id` is needed to override the `agent.id` setting in that shared file. `glowroot.agent.rollup.id` can be similarly specified in the server's `system-properties` if you need to override the `agent.rollup.id` setting per managed server.
+
+
+# Jetty 9
 
 Add these lines to `start.ini`
 
@@ -8,7 +66,10 @@ Add these lines to `start.ini`
 --exec
 -javaagent:/path/to/glowroot/glowroot.jar
 ```
-# WebSphere 8 +
+
+
+# WebSphere 8
+
 Open Management Console
 go to servers > WebSphere application servers > Application servers
 chooose the appropiate application servers
@@ -21,15 +82,3 @@ add
 -javaagent:path/to/glowroot.jar in "Generic JVM arguments " 
 ```
 save and restart the application server. 
-
-
-## TODO
-
-Tips for
-
-* Tomcat
-* TomEE
-* JBoss EAP
-* Wildfly
-* Jetty (other versions)
-* Glassfish
