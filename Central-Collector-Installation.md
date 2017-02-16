@@ -7,7 +7,7 @@
 
 1. Download and unzip [glowroot-central-0.9.11-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.11/glowroot-central-0.9.11-dist.zip) or [glowroot-central-0.9.11.war] (https://github.com/glowroot/glowroot/releases/download/v0.9.11/glowroot-central-0.9.11.war) if you need installation via servlet container.
 
-2. Configure the Cassandra connection in `glowroot-central/glowroot-central.properties`
+2. Configure the Cassandra connection in `glowroot-central/glowroot-central.properties` (for WAR file located in `META-INF/glowroot-central.properties`)
 
 3. The first time glowroot-central connects to Cassandra it will create the keyspace and schema
 
