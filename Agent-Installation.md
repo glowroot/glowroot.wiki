@@ -18,6 +18,6 @@
 
 ## Multiple agents on one box?
 
-If you want to run multiple agents on one box pointing to the same glowroot installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent. The agent will create a subfolder based on this identifier (directly under the root glowroot folder where `glowroot.jar` resides) to store the agent's configuration and data.
+If you want to run multiple agents on one box from the same glowroot installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent. The agent will create a subfolder based on this identifier (directly under the root glowroot folder where `glowroot.jar` resides) to store the agent's configuration and data.
 
 Also, each agent will need a unique Glowroot UI port, which can be configured either under Glowroot UI > Configuration > Web, or directly in `admin.json` (under the agent's subfolder) after that file is created on first startup.
