@@ -23,9 +23,9 @@ The central collector will listen for HTTP/2 connections from agents on port 808
 
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)]
 
-3. Check that the user account that runs the JVM has write access to the glowroot folder
+3. Check that the user account that runs the JVM has write access to the glowroot directory (the directory where `glowroot.jar` resides)
 
-Create a file named `glowroot.properties` in the agent directory (the same directory where glowroot.jar resides):
+4. Create a file named `glowroot.properties` in the glowroot directory:
 
 ```
 agent.id=
@@ -41,3 +41,9 @@ where
 * `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without affecting the `agent.rollup.id` which is used for storing and querying the roll up data.
 
 * `collector.host` and `collector.port` must be set to the hostname (or IP address) and the grpc port where the central collector is listening
+
+## Multiple agents on one box?
+
+If you want to run multiple agents on one box from the same glowroot installation, then instead of specifying `agent.id` in the `glowroot.properties` file, you need to add `-Dglowroot.agent.id=...` to your JVM args. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent specific configuration and data.
+
+`rollup.id`, `collector.host` and `collector.port` will still be read from `glowroot.properties` (in the glowroot directory), but can be overridden per agent if needed by adding `-Dglowroot.agent.id=...`, `-Dglowroot.collector.host=...` and/or `-Dglowroot.collector.port=...` to your JVM args.
