@@ -44,6 +44,6 @@ where
 
 ## Multiple agents on one box?
 
-If you want to run multiple agents on one box from the same glowroot installation, then instead of specifying `agent.id` in the `glowroot.properties` file, you need to add `-Dglowroot.agent.id=...` to your JVM args. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent specific configuration and data.
+If you want to run multiple agents on one box from the same glowroot installation, then instead of specifying `agent.id` in the `glowroot.properties` file, you need to add `-Dglowroot.agent.id=...` to your JVM args. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store agent specific configuration and data.
 
 `rollup.id`, `collector.host` and `collector.port` will still be read from `glowroot.properties` (in the glowroot directory), but can be overridden per agent if needed by adding `-Dglowroot.agent.id=...`, `-Dglowroot.collector.host=...` and/or `-Dglowroot.collector.port=...` to your JVM args.
