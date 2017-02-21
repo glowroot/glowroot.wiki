@@ -6,7 +6,7 @@
 
 1. Download and unzip [glowroot-0.9.11-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.11/glowroot-0.9.11-dist.zip)
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)]
-3. Check that the user account that runs the JVM has write access to the glowroot folder
+3. Check that the user account that runs the JVM has write access to the glowroot directory (the directory where `glowroot.jar` resides)
 4. Start your application
 5. Point your browser to `http://localhost:4000`
 
@@ -18,6 +18,6 @@
 
 ## Multiple agents on one box?
 
-If you want to run multiple agents on one box from the same glowroot installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent. The agent will create a subfolder based on this identifier (directly under the root glowroot folder where `glowroot.jar` resides) to store the agent's configuration and data.
+If you want to run multiple agents on one box from the same glowroot installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent's configuration and data.
 
 Also, each agent will need a unique Glowroot UI port, which can be configured either under Glowroot UI > Configuration > Web, or directly in `admin.json` (under the agent's subfolder) after that file is created on first startup.
