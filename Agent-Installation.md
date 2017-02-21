@@ -12,6 +12,12 @@
 
 ## Optional post-installation steps:
 
-* By default, the Glowroot UI binds to `127.0.0.1` and is only accessible from localhost. If you wish to access the Glowroot UI from remote machines, change the bind address to `0.0.0.0` under Glowroot UI > Configuration > Web. Alternatively, the bind address can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after this file is created on first startup.
+* By default, the Glowroot UI binds to `127.0.0.1` and is only accessible from localhost. If you wish to access the Glowroot UI from remote machines, change the bind address to `0.0.0.0` under Glowroot UI > Configuration > Web. Alternatively, the bind address can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after that file is created on first startup.
 * The port that the Glowroot UI listens on can be configured under Glowroot UI > Configuration > Web. Alternatively, the port can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after this file is created on first startup.
 * Authentication for the Glowroot UI can be configured under Glowroot UI > Configuration > Users/Roles
+
+## Multiple agents on one box?
+
+If you want to run multiple agents on one box pointing to the same glowroot installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent. The agent will create a subfolder based on this identifier (directly under the root glowroot folder where `glowroot.jar` resides) to store the agent's configuration and data.
+
+Also, each agent will need a unique Glowroot UI port, which can be configured either under Glowroot UI > Configuration > Web, or directly in `admin.json` (under the agent's subfolder) after that file is created on first startup.
