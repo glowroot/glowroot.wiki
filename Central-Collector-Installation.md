@@ -23,7 +23,7 @@ The central collector will listen for HTTP/2 connections from agents on port 808
 
 ### Option 2: Running in your favorite servlet container
 
-1. Download [glowroot-central-0.9.12.war](https://github.com/glowroot/glowroot/releases/download/v0.9.12/glowroot-central-0.9.12.war) and drop it into your servlet container
+1. Download [glowroot-central-0.9.12-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.9.12/glowroot-central-0.9.12-dist.war) and drop it into your servlet container
 
 2. Create a directory, e.g. path/to/glowroot-central
 
