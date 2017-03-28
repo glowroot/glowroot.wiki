@@ -23,7 +23,7 @@ The central collector will listen for HTTP/2 connections from agents on port 808
 
 ### Option 2: Running in your favorite servlet container
 
-1. Download [glowroot-central-0.9.13-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.9.13/glowroot-central-0.9.13-dist.war) and drop it into your servlet container
+1. Download [glowroot-central-0.9.14-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.9.14/glowroot-central-0.9.14-dist.war) and drop it into your servlet container
 
 2. Create a directory, e.g. path/to/glowroot-central
 
@@ -35,7 +35,7 @@ The central collector will listen for HTTP/2 connections from agents on port 808
 
 6. The first time glowroot-central connects to Cassandra it will create the keyspace and schema
 
-7. From inside the glowroot-central directory, run `java -jar glowroot-central.jar`
+7. Start your servlet container
 
 The central UI will be available via your servlet container
 
