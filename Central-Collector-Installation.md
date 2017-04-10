@@ -19,13 +19,13 @@ You can install the central collector as either a standalone executable jar file
 
 The central UI will be available at [http://localhost:4000](http://localhost:4000).  This port is configurable under Glowroot UI > Configuration > Web
 
-The central collector will listen for HTTP/2 connections from agents on port 8081 (this port is configurable in glowroot-central.properties)
+The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in `glowroot-central.properties`)
 
 ### Option 2: Running in your favorite servlet container
 
 1. Download [glowroot-central-0.9.15-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.9.15/glowroot-central-0.9.15-dist.war) and drop it into your servlet container
 
-2. Create a directory, e.g. path/to/glowroot-central
+2. Create a directory, e.g. `path/to/glowroot-central`
 
 3. Copy `glowroot-central.properties` from inside the war file under `META-INF/glowroot-central.properties` to the directory you created above
 
@@ -39,7 +39,7 @@ The central collector will listen for HTTP/2 connections from agents on port 808
 
 The central UI will be available via your servlet container
 
-The central collector will listen for HTTP/2 connections from agents on port 8081 (this port is configurable in glowroot-central.properties)
+The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in `glowroot-central.properties`)
 
 ## Install agents
 
@@ -49,13 +49,12 @@ The central collector will listen for HTTP/2 connections from agents on port 808
 
 3. Check that the user account that runs the JVM has write access to the glowroot folder
 
-4. Create a file named `glowroot.properties` in the agent directory (the same directory where glowroot.jar resides):
+4. Create a file named `glowroot.properties` in the agent directory (the same directory where `glowroot.jar` resides):
 
 ```
 agent.id=
 agent.rollup.id=
-collector.host=
-collector.port=
+collector.address=
 ```
 
 where
@@ -64,4 +63,4 @@ where
 
 * `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without affecting the `agent.rollup.id` which is used for storing and querying the roll up data.
 
-* `collector.host` and `collector.port` must be set to the hostname (or IP address) and the grpc port where the central collector is listening
+* `collector.address` must be set to `hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in `glowroot-central.properties`).
