@@ -64,3 +64,19 @@ where
 * `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without affecting the `agent.rollup.id` which is used for storing and querying the roll up data.
 
 * `collector.address` must be set to `hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in the central collector's `glowroot-central.properties`).
+
+## Running a central collector cluster
+
+The central collector uses [Infinispan](http://infinispan.org) to coordinate communication across multiple collector nodes (e.g. for session replication and cache invalidation).
+
+You configure Infinispan in `glowroot-central.properties`, e.g.
+
+```
+jgroups.configurationFile=default-jgroups-udp.xml
+jgroups.udp.mcast_addr=228.6.7.8
+jgroups.udp.mcast_port=46655
+```
+
+`jgroups.configurationFile` is the only required property. The special value `default-jgroups-udp.xml` used above resolves to Infinispan's pre-configured JGroups file (see [default-jgroups-udp.xml](https://github.com/infinispan/infinispan/blob/9.0.0.Final/core/src/main/resources/default-configs/default-jgroups-udp.xml)). The other properties prefixed with `jgroups.` are passed on to the jgroups configuration file (e.g. `jgroups.udp.mcast_addr` and `jgroups.udp.mcast_port` above are properties in Infinispan's pre-configured JGroups file).
+
+For more control, the `jgroups.configurationFile` property can point to your own jgroups configuration file (under your `glowroot-central` directory). See the [JGroups documentation](http://www.jgroups.org/manual4/index.html#_transport_protocols) for details on the jgroups configuration file format.
