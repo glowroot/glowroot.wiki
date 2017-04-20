@@ -13,7 +13,7 @@ You can install the central collector as either a standalone executable jar file
 
 2. Configure the Cassandra connection in `glowroot-central/glowroot-central.properties`
 
-3. The first time glowroot-central connects to Cassandra it will create the keyspace and schema
+3. The first time the central collector connects to Cassandra it will create the keyspace and schema. The keyspace will be created with `replication = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 }`. If you are running a Cassandra cluster and wish to change this, either create the keyspace before starting the central collector for the first time, or alter the replication strategy after the central collector creates the keyspace.
 
 4. From inside the glowroot-central directory, run `java -jar glowroot-central.jar`
 
@@ -33,7 +33,7 @@ The central collector will listen for HTTP/2 connections from agents on port 818
 
 5. Add the JVM arg `-Dglowroot.central.dir=path/to/glowroot-central` to your servlet container startup
 
-6. The first time glowroot-central connects to Cassandra it will create the keyspace and schema
+6. The first time glowroot-central connects to Cassandra it will create the keyspace and schema.  The keyspace will be created with `replication = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 }`. If you are running a Cassandra cluster and wish to change this, either create the keyspace before starting the central collector for the first time, or alter the replication strategy after the central collector creates the keyspace.
 
 7. Start your servlet container
 
