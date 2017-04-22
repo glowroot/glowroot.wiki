@@ -41,7 +41,7 @@ The central UI will be available via your servlet container
 
 The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in `glowroot-central.properties`)
 
-## Install agents
+## Install agent
 
 1. Download and unzip [glowroot-0.9.15-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.15/glowroot-0.9.15-dist.zip)
 
@@ -64,6 +64,14 @@ where
 * `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without affecting the `agent.rollup.id` which is used for storing and querying the roll up data.
 
 * `collector.address` must be set to `hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in the central collector's `glowroot-central.properties`).
+
+## Multiple agents on one box?
+
+If you want to run multiple agents on one box from the same agent installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent's configuration and data.
+
+The specified `glowroot.agent.id` is then used instead of the `agent.id` property in the `glowroot.properties` file. 
+
+`agent.rollup.id` and `collector.address` are still read from the `glowroot.properties` file, but can be overridden per agent if needed by adding `-Dglowroot.agent.rollup.id=...` and/or `-Dglowroot.collector.address=...` to your JVM args.
 
 ## Running a central collector cluster
 
