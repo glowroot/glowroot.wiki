@@ -75,16 +75,49 @@ The specified `glowroot.agent.id` is then used instead of the `agent.id` propert
 
 ## Running a central collector cluster
 
-The central collector uses [Infinispan](http://infinispan.org) to coordinate communication across multiple collector nodes (e.g. for session replication and cache invalidation).
+The central collector uses [jgroups](http://www.jgroups.org) to coordinate communication across multiple collector nodes (e.g. for session replication and cache invalidation).
 
-You configure Infinispan in `glowroot-central.properties`, e.g.
+You configure jgroups in `glowroot-central.properties`.
+
+### Option 1: Using TCP for discovery and communication
+
+Assuming your nodes are `glowroot1` and `glowroot2`:
+
+on glowroot1:
 
 ```
-jgroups.configurationFile=default-jgroups-udp.xml
-jgroups.udp.mcast_addr=228.6.7.8
-jgroups.udp.mcast_port=46655
+jgroups.configurationFile=jgroups-tcp.xml
+jgroups.localAddress=glowroot1
+jgroups.localPort=7800
+jgroups.initialNodes=glowroot1:7800,glowroot2:7800
+jgroups.password=
 ```
 
-`jgroups.configurationFile` is the only required property. The special value `default-jgroups-udp.xml` used above resolves to Infinispan's pre-configured JGroups file (see [default-jgroups-udp.xml](https://github.com/infinispan/infinispan/blob/9.0.0.Final/core/src/main/resources/default-configs/default-jgroups-udp.xml)). The other properties prefixed with `jgroups.` are passed on to the jgroups configuration file (e.g. `jgroups.udp.mcast_addr` and `jgroups.udp.mcast_port` above are properties in Infinispan's pre-configured JGroups file).
+on glowroot2:
 
-For more control, the `jgroups.configurationFile` property can point to your own jgroups configuration file (under your `glowroot-central` directory). See the [JGroups documentation](http://www.jgroups.org/manual4/index.html#_transport_protocols) for details on the jgroups configuration file format.
+```
+jgroups.configurationFile=jgroups-tcp.xml
+jgroups.localAddress=glowroot2
+jgroups.localPort=7800
+jgroups.initialNodes=glowroot1:7800,glowroot2:7800
+jgroups.password=
+```
+
+`jgroups.password` is required and can be set to any text. It is used by the glowroot central nodes to authenticate with one another and prevent rogue nodes from joining the cluster.
+
+### Option 2: Using UDP for discovery and communication
+
+On all nodes:
+
+```
+jgroups.configurationFile=jgroups-udp.xml
+jgroups.multicastAddress=228.6.7.8
+jgroups.multicastPort=46655
+jgroups.password=
+```
+
+`jgroups.password` is required and can be set to any text. It is used by the glowroot central nodes to authenticate with one another and prevent rogue nodes from joining the cluster.
+
+### Option 3: Custom jgroups configuration
+
+For more control, the `jgroups.configurationFile` property can point to your own jgroups configuration file (under your `glowroot-central` directory). See the [JGroups documentation](http://www.jgroups.org/manual4/index.html#_transport_protocols) for details on the jgroups configuration file format, and see the glowroot provided jgroups configuration files used above, [jgroups-tcp.xml](https://github.com/glowroot/glowroot/blob/v0.9.16/central/src/main/resources/jgroups-tcp.xml) and [jgroups-udp.xml](https://github.com/glowroot/glowroot/blob/v0.9.16/central/src/main/resources/jgroups-udp.xml).
