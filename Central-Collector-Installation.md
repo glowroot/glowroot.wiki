@@ -1,9 +1,22 @@
+## Table of contents
+
+* [Requirements](#requirements)
+* [Central collector installation](#central-collector-installation)
+  * [Option 1: Running as a standalone executable jar](#option-1-running-as-a-standalone-executable-jar)
+  * [Option 2: Running in your favorite servlet container](#option-2-running-in-your-favorite-servlet-container)
+* [Agent installation](#agent-installation)
+* [Multiple agents on one box?](#multiple-agents-on-one-box)
+* [Central collector cluster?](#central-collector-cluster)
+  * [Option 1: Using TCP for discovery and communication](#option-1-using-tcp-for-discovery-and-communication)
+  * [Option 2: Using UDP for discovery and communication](#option-2-using-udp-for-discovery-and-communication)
+  * [Option 3: Custom jgroups configuration](#option-3-custom-jgroups-configuration)
+
 ## Requirements
 
 * Java 8 for running the central collector itself (agents can still be running under Java 6+)
 * Cassandra 2.1 or later
 
-## Install central collector
+## Central collector installation
 
 You can install the central collector as either a standalone executable jar file, or as a war file deployed in your favorite servlet container
 
@@ -41,7 +54,7 @@ The central UI will be available via your servlet container
 
 The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in `glowroot-central.properties`)
 
-## Install agent
+## Agent installation
 
 1. Download and unzip [glowroot-0.9.16-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.16/glowroot-0.9.16-dist.zip)
 
@@ -73,7 +86,7 @@ The specified `glowroot.agent.id` is then used instead of the `agent.id` propert
 
 `agent.rollup.id` and `collector.address` are still read from the `glowroot.properties` file, but can be overridden per agent if needed by adding `-Dglowroot.agent.rollup.id=...` and/or `-Dglowroot.collector.address=...` to your JVM args.
 
-## Running a central collector cluster
+## Central collector cluster?
 
 The central collector uses [jgroups](http://www.jgroups.org) to coordinate communication across multiple collector nodes (e.g. for session replication and cache invalidation).
 
