@@ -15,6 +15,7 @@ The Glowroot binary distribution includes the following third party software:
 | [D3](https://github.com/mbostock/d3)                                             | [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause) |
 | [d3-flame-graph](https://github.com/spiermar/d3-flame-graph)                     | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [d3.tip](https://github.com/Caged/d3-tip)                                        | [MIT](http://opensource.org/licenses/MIT)                   |
+| [Error Prone (annotations)](https://github.com/google/error-prone)               | [Apache 2.0](http://opensource.org/licenses/Apache-2.0)     |
 | [Flot](https://github.com/flot/flot)                                             | [MIT](http://opensource.org/licenses/MIT)                   |
 | [Flot Tooltip](https://github.com/krzysu/flot.tooltip)                           | [MIT](http://opensource.org/licenses/MIT)                   |
 | [Font Awesome](https://github.com/FortAwesome/Font-Awesome)                      | [SIL Open Font License 1.1](http://scripts.sil.org/OFL) (font), [MIT](http://opensource.org/licenses/MIT) (code)             |
