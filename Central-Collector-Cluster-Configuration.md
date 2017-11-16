@@ -1,0 +1,75 @@
+## Table of contents
+
+* [Central collector configuration](#central-collector-configuration)
+  * [Option 1: Using TCP for discovery and communication](#option-1-using-tcp-for-discovery-and-communication)
+  * [Option 2: Using UDP for discovery and communication](#option-2-using-udp-for-discovery-and-communication)
+  * [Option 3: Custom jgroups configuration](#option-3-custom-jgroups-configuration)
+* [Load balancing for the UI](#load-balancing-for-the-ui)
+* [Load balancing for the agents](#load-balancing-for-the-agents)
+  * [Option 1: Client side load balancing](#option-1-client-side-load-balancing)
+  * [Option 2: Proxy load balancing (server-side load balancing)](#option-2-proxy-load-balancing-server-side-load-balancing)
+
+## Central collector configuration
+
+The central collector uses [jgroups](http://www.jgroups.org) to coordinate communication across multiple collector nodes (e.g. for session replication and cache invalidation).
+
+You configure jgroups in `glowroot-central.properties`.
+
+### Option 1: Using TCP for discovery and communication
+
+Assuming your nodes are `glowroot1` and `glowroot2`:
+
+on glowroot1:
+
+```
+jgroups.configurationFile=jgroups-tcp.xml
+jgroups.localAddress=glowroot1
+jgroups.localPort=7800
+jgroups.initialNodes=glowroot1:7800,glowroot2:7800
+jgroups.password=
+```
+
+on glowroot2:
+
+```
+jgroups.configurationFile=jgroups-tcp.xml
+jgroups.localAddress=glowroot2
+jgroups.localPort=7800
+jgroups.initialNodes=glowroot1:7800,glowroot2:7800
+jgroups.password=
+```
+
+`jgroups.password` is required and can be set to any text. It is used by the glowroot central nodes to authenticate with one another and prevent rogue nodes from joining the cluster.
+
+### Option 2: Using UDP for discovery and communication
+
+On all nodes:
+
+```
+jgroups.configurationFile=jgroups-udp.xml
+jgroups.multicastAddress=228.6.7.8
+jgroups.multicastPort=46655
+jgroups.password=
+```
+
+`jgroups.password` is required and can be set to any text. It is used by the glowroot central nodes to authenticate with one another and prevent rogue nodes from joining the cluster.
+
+### Option 3: Custom jgroups configuration
+
+For more control, the `jgroups.configurationFile` property can point to your own jgroups configuration file (under your `glowroot-central` directory). See the [JGroups documentation](http://www.jgroups.org/manual4/index.html#_transport_protocols) for details on the jgroups configuration file format, and see the glowroot provided jgroups configuration files used above, [jgroups-tcp.xml](https://github.com/glowroot/glowroot/blob/v0.9.26/central/src/main/resources/jgroups-tcp.xml) and [jgroups-udp.xml](https://github.com/glowroot/glowroot/blob/v0.9.26/central/src/main/resources/jgroups-udp.xml).
+
+## Load balancing for the UI
+
+Pretty much any load balancing configuration should work, as there is minimal server-side session state which is replicated via the jgroups configuration above.
+
+## Load balancing for the agents
+
+## Option 1: Client side load balancing
+
+`collector.address` in the `glowroot.properties` file must be set to `hostname1:port1,hostname2:port2,...` in order to perform client side load balancing across the cluster.
+
+If you are using TLS for agent communication, then the server side certificates must all have the same `Common Name`, and `collector.authority` in the `glowroot.properties` file must be set to this value.
+
+## Option 2: Proxy load balancing (server-side load balancing)
+
+TODO (see https://grpc.io/blog/loadbalancing)
