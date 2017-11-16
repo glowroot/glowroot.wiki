@@ -68,7 +68,7 @@ Pretty much any load balancing configuration should work, as there is minimal se
 
 `collector.address` in the `glowroot.properties` file must be set to `hostname1:port1,hostname2:port2,...` in order to perform client side load balancing across the cluster.
 
-If you are using TLS for agent communication, then the server side certificates must all have the same `Common Name`, and `collector.authority` in the `glowroot.properties` file must be set to this value.
+If you are using TLS for agent communication, then the server certificates must all have the same [Common Name](https://en.wikipedia.org/wiki/Public_key_certificate#TLS.2FSSL_server_certificate), and `collector.authority` in the `glowroot.properties` file must be set to this Common Name.
 
 ## Option 2: Proxy load balancing (server-side load balancing)
 
