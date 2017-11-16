@@ -3,6 +3,7 @@ Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application 
 
 * [JBoss EAP 7](#jboss-eap-7)
 * [Jetty 9](#jetty-9)
+* [Payara] (#payara}
 * [WebSphere 8](#websphere-8)
 
 
@@ -67,6 +68,14 @@ Add these lines to `start.ini`
 -javaagent:/path/to/glowroot/glowroot.jar
 ```
 
+# Payara
+
+For Payara 4.x and Payara 5.x, add `-javaagent:/path/to/glowroot/glowroot.jar` to the final line of `bin/asadmin` after the `-jar` argumentm, e.g.:
+
+```
+exec "$JAVA" -jar -javaagent:/path/to/glowroot/glowroot.jar "$AS_INSTALL_LIB/client/appserver-cli.jar" "$@"
+```
+Save the file and (re)start the server.
 
 # WebSphere 8
 
