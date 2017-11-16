@@ -3,7 +3,7 @@ Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application 
 
 * [JBoss EAP 7](#jboss-eap-7)
 * [Jetty 9](#jetty-9)
-* [Payara] (#payara}
+* [Payara](#payara}
 * [WebSphere 8](#websphere-8)
 
 
