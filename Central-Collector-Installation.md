@@ -5,6 +5,7 @@
   * [Option 1: Running as a standalone executable jar](#option-1-running-as-a-standalone-executable-jar)
   * [Option 2: Running in your favorite servlet container](#option-2-running-in-your-favorite-servlet-container)
 * [Agent installation](#agent-installation)
+* [Agents communication over TLS?](#agent-communication-over-tls)
 * [Multiple agents on one box?](#multiple-agents-on-one-box)
 
 ## Requirements
@@ -73,6 +74,10 @@ where
 * `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without modifying the `agent.rollup.id` which is used for storing and querying the roll up data.
 
 * `collector.address` must be set to `hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in the central collector's `glowroot-central.properties`).
+
+## Agents communication over TLS?
+
+TODO
 
 ## Multiple agents on one box?
 
