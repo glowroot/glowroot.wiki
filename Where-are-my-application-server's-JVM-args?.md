@@ -70,7 +70,7 @@ Add these lines to `start.ini`
 
 # Payara
 
-For Payara 4.x and Payara 5.x, add `-javaagent:/path/to/glowroot/glowroot.jar` to the final line of `bin/asadmin` after the `-jar` argumentm, e.g.:
+For Payara 4.x and Payara 5.x, add `-javaagent:/path/to/glowroot/glowroot.jar` to the final line of `bin/asadmin` after the `-jar` argument, e.g.:
 
 ```
 exec "$JAVA" -jar -javaagent:/path/to/glowroot/glowroot.jar "$AS_INSTALL_LIB/client/appserver-cli.jar" "$@"
