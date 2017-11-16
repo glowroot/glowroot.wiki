@@ -6,10 +6,6 @@
   * [Option 2: Running in your favorite servlet container](#option-2-running-in-your-favorite-servlet-container)
 * [Agent installation](#agent-installation)
 * [Multiple agents on one box?](#multiple-agents-on-one-box)
-* [Central collector cluster?](#central-collector-cluster)
-  * [Option 1: Using TCP for discovery and communication](#option-1-using-tcp-for-discovery-and-communication)
-  * [Option 2: Using UDP for discovery and communication](#option-2-using-udp-for-discovery-and-communication)
-  * [Option 3: Custom jgroups configuration](#option-3-custom-jgroups-configuration)
 
 ## Requirements
 
@@ -85,52 +81,3 @@ If you want to run multiple agents on one box from the same agent installation, 
 The specified `glowroot.agent.id` is then used instead of the `agent.id` property in the `glowroot.properties` file. 
 
 `agent.rollup.id` and `collector.address` are still read from the `glowroot.properties` file, but can be overridden per agent if needed by adding `-Dglowroot.agent.rollup.id=...` and/or `-Dglowroot.collector.address=...` to your JVM args.
-
-## Central collector cluster?
-
-The central collector uses [jgroups](http://www.jgroups.org) to coordinate communication across multiple collector nodes (e.g. for session replication and cache invalidation).
-
-You configure jgroups in `glowroot-central.properties`.
-
-### Option 1: Using TCP for discovery and communication
-
-Assuming your nodes are `glowroot1` and `glowroot2`:
-
-on glowroot1:
-
-```
-jgroups.configurationFile=jgroups-tcp.xml
-jgroups.localAddress=glowroot1
-jgroups.localPort=7800
-jgroups.initialNodes=glowroot1:7800,glowroot2:7800
-jgroups.password=
-```
-
-on glowroot2:
-
-```
-jgroups.configurationFile=jgroups-tcp.xml
-jgroups.localAddress=glowroot2
-jgroups.localPort=7800
-jgroups.initialNodes=glowroot1:7800,glowroot2:7800
-jgroups.password=
-```
-
-`jgroups.password` is required and can be set to any text. It is used by the glowroot central nodes to authenticate with one another and prevent rogue nodes from joining the cluster.
-
-### Option 2: Using UDP for discovery and communication
-
-On all nodes:
-
-```
-jgroups.configurationFile=jgroups-udp.xml
-jgroups.multicastAddress=228.6.7.8
-jgroups.multicastPort=46655
-jgroups.password=
-```
-
-`jgroups.password` is required and can be set to any text. It is used by the glowroot central nodes to authenticate with one another and prevent rogue nodes from joining the cluster.
-
-### Option 3: Custom jgroups configuration
-
-For more control, the `jgroups.configurationFile` property can point to your own jgroups configuration file (under your `glowroot-central` directory). See the [JGroups documentation](http://www.jgroups.org/manual4/index.html#_transport_protocols) for details on the jgroups configuration file format, and see the glowroot provided jgroups configuration files used above, [jgroups-tcp.xml](https://github.com/glowroot/glowroot/blob/v0.9.26/central/src/main/resources/jgroups-tcp.xml) and [jgroups-udp.xml](https://github.com/glowroot/glowroot/blob/v0.9.26/central/src/main/resources/jgroups-udp.xml).
