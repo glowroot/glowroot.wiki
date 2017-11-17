@@ -5,7 +5,7 @@
   * [Option 1: Running as a standalone executable jar](#option-1-running-as-a-standalone-executable-jar)
   * [Option 2: Running in your favorite servlet container](#option-2-running-in-your-favorite-servlet-container)
 * [Agent installation](#agent-installation)
-* [Agents communication over HTTPS?](#agent-communication-over-https)
+* [Agent communication over HTTPS?](#agent-communication-over-https)
 * [Multiple agents on one box?](#multiple-agents-on-one-box)
 
 ## Requirements
