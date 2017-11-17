@@ -5,7 +5,7 @@
   * [Option 1: Running as a standalone executable jar](#option-1-running-as-a-standalone-executable-jar)
   * [Option 2: Running in your favorite servlet container](#option-2-running-in-your-favorite-servlet-container)
 * [Agent installation](#agent-installation)
-* [Agents communication over TLS?](#agent-communication-over-tls)
+* [Agents communication over HTTPS?](#agent-communication-over-https)
 * [Multiple agents on one box?](#multiple-agents-on-one-box)
 
 ## Requirements
@@ -75,7 +75,7 @@ where
 
 * `collector.address` must be set to `hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in the central collector's `glowroot-central.properties`).
 
-## Agents communication over TLS?
+## Agents communication over HTTPS?
 
 TODO
 
