@@ -75,7 +75,7 @@ where
 
 * `collector.address` must be set to `hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in the central collector's `glowroot-central.properties`).
 
-## Agents communication over HTTPS?
+## Agent communication over HTTPS?
 
 TODO
 
