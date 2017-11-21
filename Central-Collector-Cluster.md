@@ -6,8 +6,9 @@
   * [Option 3: Custom jgroups configuration](#option-3-custom-jgroups-configuration)
 * [Load balancing for the UI](#load-balancing-for-the-ui)
 * [Load balancing for the agents](#load-balancing-for-the-agents)
-  * [Option 1: Client side load balancing](#option-1-client-side-load-balancing)
-  * [Option 2: Proxy load balancing (server-side load balancing)](#option-2-proxy-load-balancing-server-side-load-balancing)
+  * [Option 1: Client side load balancing (if using gRPC over HTTP)](#option-1-client-side-load-balancing-if-using-grpc-over-http)
+  * [Option 2: Client side load balancing (if using gRPC over HTTPS)](#option-2-client-side-load-balancing-if-using-grpc-over-https)
+  * [Option 3: Proxy load balancing (server-side load balancing)](#option-3-proxy-load-balancing-server-side-load-balancing)
 
 ## Central collector configuration
 
