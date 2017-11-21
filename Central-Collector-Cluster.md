@@ -65,16 +65,16 @@ Pretty much any load balancing configuration should work, as there is minimal se
 
 ## Load balancing for the agents
 
-## Option 1: Client side load balancing (if using gRPC over HTTP)
+### Option 1: Client side load balancing (if using gRPC over HTTP)
 
 `collector.address` in the `glowroot.properties` file must be set to `http://hostname1:port1,http://hostname2:port2,...` in order to perform client side load balancing across the cluster.
 
-## Option 2: Client side load balancing (if using gRPC over HTTPS)
+### Option 2: Client side load balancing (if using gRPC over HTTPS)
 
 `collector.address` in the `glowroot.properties` file must be set to `https://hostname1:port1,https://hostname2:port2,...` in order to perform client side load balancing across the cluster.
 
 Also, all of the central collector certificates used for gRPC must have the same [Common Name](https://en.wikipedia.org/wiki/Public_key_certificate#TLS.2FSSL_server_certificate), and `collector.authority` in the `glowroot.properties` file must be set to this Common Name.
 
-## Option 3: Proxy load balancing (server-side load balancing)
+### Option 3: Proxy load balancing (server-side load balancing)
 
 TODO (see https://grpc.io/blog/loadbalancing)
