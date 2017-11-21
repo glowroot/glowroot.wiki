@@ -19,7 +19,7 @@ You can install the central collector as either a standalone executable jar file
 
 ### Option 1: Running as a standalone executable jar
 
-1. Download and unzip [glowroot-central-0.9.26-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.26/glowroot-central-0.9.26-dist.zip)
+1. Download and unzip [glowroot-central-0.9.27-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-central-0.9.27-dist.zip)
 
 2. Configure the Cassandra connection in `glowroot-central/glowroot-central.properties`
 
@@ -33,7 +33,7 @@ The central collector will listen for HTTP/2 connections from agents on port 818
 
 ### Option 2: Running in your favorite servlet container
 
-1. Download [glowroot-central-0.9.26-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.9.26/glowroot-central-0.9.26-dist.war) and drop it into your servlet container
+1. Download [glowroot-central-0.9.27-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-central-0.9.27-dist.war) and drop it into your servlet container
 
 2. Create a directory, e.g. `path/to/glowroot-central`
 
@@ -53,7 +53,7 @@ The central collector will listen for HTTP/2 connections from agents on port 818
 
 ## Agent installation
 
-1. Download and unzip [glowroot-0.9.26-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.26/glowroot-0.9.26-dist.zip)
+1. Download and unzip [glowroot-0.9.27-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-0.9.27-dist.zip)
 
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)]
 
