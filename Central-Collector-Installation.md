@@ -60,7 +60,7 @@ You can install the central collector as either a standalone executable jar file
 
    _Note:_ A self signed certificate can be generated at the command line meeting the above requirements using: `openssl req -new -x509 -nodes -days 365 -out ui-cert.pem -keyout ui-key.pem`.
 
-   _Note:_ If using the same certificate and private key for both the UI and gRPC, you can use a single certificate and private key with the filenames `cert.pem` and `key.pem`.
+   _Note:_ If you want to use the same certificate and private key files for both the UI and agent communication, name them `cert.pem` and `key.pem`.
 
 ## Agent installation
 
@@ -94,7 +94,7 @@ You can install the central collector as either a standalone executable jar file
 
    _Note:_ A self signed certificate can be generated at the command line meeting the above requirements using: `openssl req -new -x509 -nodes -days 365 -out grpc-cert.pem -keyout grpc-key.pem`.
 
-   _Note:_ If using the same certificate and private key for both gRPC and the UI, you can use a single certificate and private key with the filenames `cert.pem` and `key.pem`.
+   _Note:_ If you want to use the same certificate and private key files for both the UI and agent communication, name them `cert.pem` and `key.pem`.
 
 3. Set `collector.address` to `https://hostname:port` in the agent `glowroot.properties` file.
 
