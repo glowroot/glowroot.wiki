@@ -96,7 +96,7 @@ You can install the central collector as either a standalone executable jar file
 
    _Note:_ If using the same certificate and private key for both gRPC and the UI, you can use a single certificate and private key with the filenames `cert.pem` and `key.pem`.
 
-3. `collector.address` in the agent `glowroot.properties` file must be set to `https://hostname:port`.
+3. Set `collector.address` to `https://hostname:port` in the agent `glowroot.properties` file.
 
 4. If the certificate's [Common Name](https://en.wikipedia.org/wiki/Public_key_certificate#TLS.2FSSL_server_certificate), is different from the `hostname` used in the `collector.address`, then add `collector.authority` to the agent `glowroot.properties` file and set it to the Common Name.
 
@@ -110,6 +110,6 @@ You can install the central collector as either a standalone executable jar file
 
 If you want to run multiple agents on one box from the same agent installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent's configuration and data.
 
-The specified `glowroot.agent.id` is then used instead of the `agent.id` property in the `glowroot.properties` file. 
+The specified `glowroot.agent.id` is then used instead of the `agent.id` property in the agent `glowroot.properties` file. 
 
-`agent.rollup.id` and `collector.address` are still read from the `glowroot.properties` file, but can be overridden per agent if needed by adding `-Dglowroot.agent.rollup.id=...` and/or `-Dglowroot.collector.address=...` to your JVM args.
+`agent.rollup.id` and `collector.address` are still read from the agent `glowroot.properties` file, but can be overridden per agent if needed by adding `-Dglowroot.agent.rollup.id=...` and/or `-Dglowroot.collector.address=...` to your JVM args.
