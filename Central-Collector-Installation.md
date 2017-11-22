@@ -4,6 +4,7 @@
 * [Central collector installation](#central-collector-installation)
   * [Option 1: Running as a standalone executable jar](#option-1-running-as-a-standalone-executable-jar)
   * [Option 2: Running in your favorite servlet container](#option-2-running-in-your-favorite-servlet-container)
+* [UI over HTTPS?](#ui-over-https)
 * [Agent installation](#agent-installation)
 * [Agent communication over HTTPS?](#agent-communication-over-https)
 * [Multiple agents on one box?](#multiple-agents-on-one-box)
@@ -15,69 +16,95 @@
 
 ## Central collector installation
 
-You can install the central collector as either a standalone executable jar file, or as a war file deployed in your favorite servlet container
+You can install the central collector as either a standalone executable jar file, or as a war file deployed in your favorite servlet container.
 
 ### Option 1: Running as a standalone executable jar
 
-1. Download and unzip [glowroot-central-0.9.27-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-central-0.9.27-dist.zip)
+1. Download and unzip [glowroot-central-0.9.27-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-central-0.9.27-dist.zip).
 
-2. Configure the Cassandra connection in `glowroot-central/glowroot-central.properties`
+2. Configure the Cassandra connection in the `glowroot-central.properties` file.
 
 3. The first time the central collector connects to Cassandra it will create the keyspace and schema. The keyspace will be created with `replication = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 }`. If you are running a Cassandra cluster and wish to change this, either create the keyspace before starting the central collector for the first time, or alter the replication strategy after the central collector creates the keyspace.
 
-4. From inside the glowroot-central directory, run `java -jar glowroot-central.jar`
+4. From inside the glowroot-central directory, run `java -jar glowroot-central.jar`.
 
-The central UI will be available at [http://localhost:4000](http://localhost:4000).  This port is configurable under Glowroot UI > Configuration > Web
+   The central UI will be available at [http://localhost:4000](http://localhost:4000).  This port is configurable under Glowroot UI > Configuration > Web.
 
-The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in `glowroot-central.properties`)
+   The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in the `glowroot-central.properties` file).
 
 ### Option 2: Running in your favorite servlet container
 
-1. Download [glowroot-central-0.9.27-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-central-0.9.27-dist.war) and drop it into your servlet container
+1. Download [glowroot-central-0.9.27-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-central-0.9.27-dist.war) and drop it into your servlet container.
 
-2. Create a directory, e.g. `path/to/glowroot-central`
+2. Create a directory, e.g. `path/to/glowroot-central`.
 
-3. Copy `glowroot-central.properties` from inside the war file under `META-INF/glowroot-central.properties` to the directory you created above
+3. Copy the `glowroot-central.properties` file from inside the war file at `META-INF/glowroot-central.properties` to the directory you created above.
 
-4. Configure the Cassandra connection in `path/to/glowroot-central/glowroot-central.properties`
+4. Configure the Cassandra connection in the `glowroot-central.properties` file.
 
-5. Add the JVM arg `-Dglowroot.central.dir=path/to/glowroot-central` to your servlet container startup
+5. Add the JVM arg `-Dglowroot.central.dir=path/to/glowroot-central` to your servlet container startup.
 
 6. The first time glowroot-central connects to Cassandra it will create the keyspace and schema.  The keyspace will be created with `replication = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 }`. If you are running a Cassandra cluster and wish to change this, either create the keyspace before starting the central collector for the first time, or alter the replication strategy after the central collector creates the keyspace.
 
-7. Start your servlet container
+7. Start your servlet container.
 
-The central UI will be available via your servlet container
+   The central UI will be available via your servlet container.
 
-The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in `glowroot-central.properties`)
+   The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in the `glowroot-central.properties` file).
+
+## UI over HTTPS?
+
+1. Set `ui.https=true` in the `glowroot-central.properties` file.
+
+2. Place your certificate and private key in the `glowroot-central` directory, with filenames `ui-cert.pem` and `ui-key.pem`, where `ui-cert.pem` is an X.509 certificate chain file in PEM format, and `ui-key.pem` is a PKCS#8 private key file in PEM format without a passphrase.
+
+   _Note:_ A self signed certificate can be generated at the command line meeting the above requirements using: `openssl req -new -x509 -nodes -days 365 -out ui-cert.pem -keyout ui-key.pem`.
+
+   _Note:_ If using the same certificate and private key for both the UI and gRPC, you can use a single certificate and private key with the filenames `cert.pem` and `key.pem`.
 
 ## Agent installation
 
-1. Download and unzip [glowroot-0.9.27-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-0.9.27-dist.zip)
+1. Download and unzip [glowroot-0.9.27-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.9.27/glowroot-0.9.27-dist.zip).
 
-2. Add `-javaagent:path/to/glowroot.jar` to your JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)]
+2. Add `-javaagent:path/to/glowroot.jar` to your JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)].
 
-3. Check that the user account that runs the JVM has write access to the glowroot folder
+3. Check that the user account that runs the JVM has write access to the glowroot folder.
 
-4. Create a file named `glowroot.properties` in the agent directory (the same directory where `glowroot.jar` resides):
+4. Create a file named `glowroot.properties` in the agent directory (the same directory that contains the `glowroot.jar` file):
 
-```
-agent.id=
-agent.rollup.id=
-collector.address=
-```
+   ```
+   agent.id=
+   agent.rollup.id=
+   collector.address=
+   ```
 
-where
+   where:
 
-* `agent.id` defaults to the hostname where the agent is running. It can be set to any text, and must be unique across all agents. This is also the default display name for the agent in the central UI. The display name for the agent can be modified later in the central UI if needed, without modifying the `agent.id` which is used for storing and querying the agent's data.
+   `agent.id` defaults to the hostname where the agent is running. It can be set to any text, and must be unique across all agents. This is also the default display name for the agent in the central UI. The display name for the agent can be modified later in the central UI if needed, without modifying the `agent.id` which is used for storing and querying the agent's data.
 
-* `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without modifying the `agent.rollup.id` which is used for storing and querying the roll up data.
+   `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without modifying the `agent.rollup.id` which is used for storing and querying the roll up data.
 
-* `collector.address` must be set to `hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in the central collector's `glowroot-central.properties`).
+   `collector.address` must be set to `http://hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in the `glowroot-central.properties` file).
 
 ## Agent communication over HTTPS?
 
-TODO
+1. Set `grpc.https=true` in the `glowroot-central.properties` file.
+
+2. Place your certificate and private key in the `glowroot-central` directory, with filenames `grpc-cert.pem` and `grpc-key.pem`, where `grpc-cert.pem` is an X.509 certificate chain file in PEM format, and `grpc-key.pem` is a PKCS#8 private key file in PEM format without a passphrase.
+
+   _Note:_ A self signed certificate can be generated at the command line meeting the above requirements using: `openssl req -new -x509 -nodes -days 365 -out grpc-cert.pem -keyout grpc-key.pem`.
+
+   _Note:_ If using the same certificate and private key for both gRPC and the UI, you can use a single certificate and private key with the filenames `cert.pem` and `key.pem`.
+
+3. `collector.address` in the agent `glowroot.properties` file must be set to `https://hostname:port`.
+
+4. If the certificate's [Common Name](https://en.wikipedia.org/wiki/Public_key_certificate#TLS.2FSSL_server_certificate), is different from the `hostname` used in the `collector.address`, then add `collector.authority` to the agent `glowroot.properties` file and set it to the Common Name.
+
+5. If the certificate is self-signed, or signed by a Certificate Authority that is not in the JVM's cacerts file, then you will need to do one of the following:
+
+   a. Create a file named `trusted-root-certs.pem` in the glowroot agent directory that contains the certificate (or the CA certificate), or
+
+   b. Import the certificate (or the CA certificate) into the JVM's cacerts file (e.g. `keytool -import -alias glowroot-grpc -file grpc-cert.pem -keystore "$JAVA_HOME/jre/lib/security/cacerts" -storepass changeit`, where the alias can be anything you want).
 
 ## Multiple agents on one box?
 
