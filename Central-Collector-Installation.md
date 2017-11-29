@@ -84,13 +84,13 @@ You can install the central collector as either a standalone executable jar file
 
    `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without modifying the `agent.rollup.id` which is used for storing and querying the roll up data.
 
-   `collector.address` must be set to `http://hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.port` (as configured in the `glowroot-central.properties` file).
+   `collector.address` must be set to `http://hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.httpPort` (as configured in the `glowroot-central.properties` file).
 
 ## Agent communication over HTTPS?
 
 _Note: This is only supported when the agent is running in Java 7 or later._
 
-1. Set `grpc.https=true` in the `glowroot-central.properties` file.
+1. Set `grpc.httpsPort` in the `glowroot-central.properties` file.
 
 2. Place your certificate and private key in the `glowroot-central` directory, with filenames `grpc-cert.pem` and `grpc-key.pem`, where `grpc-cert.pem` is an X.509 certificate chain file in PEM format, and `grpc-key.pem` is a PKCS#8 private key file in PEM format without a passphrase.
 
@@ -98,7 +98,7 @@ _Note: This is only supported when the agent is running in Java 7 or later._
 
    _Note:_ If you want to use the same certificate and private key files for both the UI and agent communication, name them `cert.pem` and `key.pem`.
 
-3. Set `collector.address` to `https://hostname:port` in the agent `glowroot.properties` file.
+3. Set `collector.address` to `https://hostname:port` in the agent `glowroot.properties` file, where `port` is the central collector's `grpc.httpsPort` (as configured in step 1 above).
 
 4. If the certificate's [Common Name](https://en.wikipedia.org/wiki/Public_key_certificate#TLS.2FSSL_server_certificate), is different from the `hostname` used in the `collector.address`, then add `collector.authority` to the agent `glowroot.properties` file and set it to the Common Name.
 
