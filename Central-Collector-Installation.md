@@ -88,6 +88,8 @@ You can install the central collector as either a standalone executable jar file
 
 ## Agent communication over HTTPS?
 
+_Note: This is only supported when the agent is running in Java 7 or later._
+
 1. Set `grpc.https=true` in the `glowroot-central.properties` file.
 
 2. Place your certificate and private key in the `glowroot-central` directory, with filenames `grpc-cert.pem` and `grpc-key.pem`, where `grpc-cert.pem` is an X.509 certificate chain file in PEM format, and `grpc-key.pem` is a PKCS#8 private key file in PEM format without a passphrase.
@@ -102,9 +104,9 @@ You can install the central collector as either a standalone executable jar file
 
 5. If the certificate is self-signed, or signed by a Certificate Authority that is not in the JVM's cacerts file, then you will need to do one of the following:
 
-   a. Create a file named `trusted-root-certs.pem` in the glowroot agent directory that contains the certificate (or the CA certificate), or
+   * Create a file named `trusted-root-certs.pem` in the glowroot agent directory that contains the certificate (or the CA certificate), or
 
-   b. Import the certificate (or the CA certificate) into the JVM's cacerts file (e.g. `keytool -import -alias glowroot-grpc -file grpc-cert.pem -keystore "$JAVA_HOME/jre/lib/security/cacerts" -storepass changeit`, where the alias can be anything you want).
+   * Import the certificate (or the CA certificate) into the JVM's default trust store (e.g. `keytool -import -alias glowroot-grpc -file grpc-cert.pem -keystore "$JAVA_HOME/jre/lib/security/cacerts" -storepass changeit`, where the alias can be anything you want).  See 
 
 ## Multiple agents on one box?
 
