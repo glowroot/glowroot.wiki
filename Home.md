@@ -1,11 +1,11 @@
-[[Agent Installation]]
+**[[Agent Installation]]**
 
-[[Agent Upgrade]]
+**[[Agent Upgrade]]**
 
-[[Central Collector Installation]]
+**[[Central Collector Installation]]**
 
-[[Central Collector Upgrade]]
+**[[Central Collector Upgrade]]**
 
-[[Central Collector Cluster]]
+**[[Central Collector Cluster]]**
 
-[[Troubleshooting Tips]]
+**[[Troubleshooting Tips]]**
