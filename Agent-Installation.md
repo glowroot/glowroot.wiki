@@ -16,6 +16,17 @@
 * The port that the Glowroot UI listens on can be configured under Glowroot UI > Configuration > Web. Alternatively, the port can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after this file is created on first startup.
 * Authentication for the Glowroot UI can be configured under Glowroot UI > Configuration > Users/Roles
 
+## Changing directory locations?
+
+The location of config files, log files, temp files and data files can be changed by creating a file named `glowroot.properties` in the agent directory (the same directory that contains the `glowroot.jar` file):
+
+```
+conf.dir=
+log.dir=
+tmp.dir=
+data.dir=
+```
+
 ## Multiple agents on one box?
 
 If you want to run multiple agents on one box from the same glowroot installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent's configuration and data.
