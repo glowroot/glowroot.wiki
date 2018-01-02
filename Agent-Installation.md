@@ -16,7 +16,7 @@
 * The port that the Glowroot UI listens on can be configured under Glowroot UI > Configuration > Web. Alternatively, the port can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after this file is created on first startup.
 * Authentication for the Glowroot UI can be configured under Glowroot UI > Configuration > Users/Roles
 
-## Changing directory locations?
+## Changing up the directory locations?
 
 The location of config files, log files, temp files and data files can be changed by creating a file named `glowroot.properties` in the agent directory (the same directory that contains the `glowroot.jar` file):
 
