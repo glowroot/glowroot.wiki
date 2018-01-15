@@ -6,6 +6,7 @@
   * [Option 2: Running in your favorite servlet container](#option-2-running-in-your-favorite-servlet-container)
 * [UI over HTTPS?](#ui-over-https)
 * [Agent installation](#agent-installation)
+* [Roll up data across multiple agents?](#roll-up-data-across-multiple-agents)
 * [Agent communication over HTTPS?](#agent-communication-over-https)
 * [Multiple agents on one box?](#multiple-agents-on-one-box)
 
@@ -74,7 +75,6 @@ You can install the central collector as either a standalone executable jar file
 
    ```
    agent.id=
-   agent.rollup.id=
    collector.address=
    ```
 
@@ -82,9 +82,17 @@ You can install the central collector as either a standalone executable jar file
 
    `agent.id` defaults to the hostname where the agent is running. It can be set to any text, and must be unique across all agents. This is also the default display name for the agent in the central UI. The display name for the agent can be modified later in the central UI if needed, without modifying the `agent.id` which is used for storing and querying the agent's data.
 
-   `agent.rollup.id` can be used to roll up data across multiple agents (e.g. across a cluster). It can be set to any text (except cannot contain the '/' character, which is reserved for multi-level rollups). This is also the display name for the rolled up data in the central UI. The display name for the rolled up data (e.g. cluster) can be modified later in the central UI if needed, without modifying the `agent.rollup.id` which is used for storing and querying the roll up data.
+    `collector.address` must be set to `http://hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.httpPort` (as configured in the `glowroot-central.properties` file).
 
-   `collector.address` must be set to `http://hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.httpPort` (as configured in the `glowroot-central.properties` file).
+## Roll up data across multiple agents?
+
+If you want to roll up data across multiple agents (e.g. across a cluster), you need to prefix the `agent.id` with a _rollup id_, e.g. `agent.id=My Cluster::ABC`. The _rollup id_ portion of the `agent.id` can be set to any text. The _rollup id_ portion of the `agent.id` will also be the display name for the rolled up data in the central UI. The display name for the rolled up data can be modified later in the central UI if needed, without modifying the _rollup id_ portion of the `agent.id` which is used for storing and querying the roll up data.
+
+The uniqueness requirement for `agent.id` applies to the full `agent.id` (including the _rollup id_ portion), e.g. it's fine to have one agent `My Cluster::ABC` and another agent `My Other Cluster::ABC`.
+
+Specifying a _rollup id_ only, e.g. `agent.id=My Cluster::`, will cause the hostname where the agent is running to be dynamically appended to form the full `agent.id`.
+
+Multiple rollup levels are supported, e.g. `My Cluster::Amazon West (Oregon)::ABC` or `My Cluster::Amazon West (Oregon)::`.
 
 ## Agent communication over HTTPS?
 
@@ -114,4 +122,4 @@ If you want to run multiple agents on one box from the same agent installation, 
 
 The specified `glowroot.agent.id` is then used instead of the `agent.id` property in the agent `glowroot.properties` file. 
 
-`agent.rollup.id` and `collector.address` are still read from the agent `glowroot.properties` file, but can be overridden per agent if needed by adding `-Dglowroot.agent.rollup.id=...` and/or `-Dglowroot.collector.address=...` to your JVM args.
+`collector.address` is still read from the agent `glowroot.properties` file, but can be overridden per agent if needed by adding `-Dglowroot.collector.address=...` to your JVM args.
