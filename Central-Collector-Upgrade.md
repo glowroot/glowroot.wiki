@@ -14,6 +14,8 @@
 
 5. Re-start Glowroot Central
 
+6. Upgrades sometimes create and drop temporary tables which leaves behind Cassandra table snapshots (Cassandra does this for safety). After confirming successful upgrade, you may want to reclaim disk space by running `nodetool clearsnapshot <keyspace>`.
+
 ## Central Cluster?
 
 Some central upgrades perform schema changes on the Cassandra database the first time the new version is started up. Because of this, it is safest to stop all nodes, then start one node and let it update the schema. Once the UI is available for the first node, it is safe to start the remaining nodes.
