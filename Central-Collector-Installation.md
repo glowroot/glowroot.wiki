@@ -84,7 +84,7 @@ You can install the central collector as either a standalone executable jar file
 
     `collector.address` must be set to `http://hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.httpPort` (as configured in the `glowroot-central.properties` file).
 
-5. If you want to minimize disk space (e.g. for a container image), you can delete `lib/glowroot-embedded-collector.jar`. You can also delete `lib/glowroot-central-collector-https-*.jar` that are not applicable to your O/S (you can delete them all if you are not connecting to the central collector over https).
+5. If you want to minimize disk space (e.g. for a container image), you can delete `lib/glowroot-embedded-collector.jar`. You can also delete the `lib/glowroot-central-collector-https-<osname>.jar` files that are not applicable to your O/S (if you are not connecting to the central collector over https then you don't need any of them).
 
 ## Roll up data across multiple agents?
 
