@@ -84,6 +84,8 @@ You can install the central collector as either a standalone executable jar file
 
     `collector.address` must be set to `http://hostname:port`, where `hostname` is the hostname (or IP address) of the central collector, and `port` is the central collector's `grpc.httpPort` (as configured in the `glowroot-central.properties` file).
 
+5. If you want to minimize disk space (e.g. for a container image), you can delete `lib/glowroot-embedded-collector.jar`. You can also delete `lib/glowroot-central-collector-https-*.jar` that are not applicable to your O/S (you can delete them all if you are not connecting to the central collector over https).
+
 ## Roll up data across multiple agents?
 
 If you want to roll up data across multiple agents (e.g. across a cluster), you need to prefix the `agent.id` with a _rollup id_, e.g. `agent.id=My Cluster::ABC`. The _rollup id_ portion of the `agent.id` can be set to any text. The _rollup id_ portion of the `agent.id` will also be the display name for the rolled up data in the central UI. The display name for the rolled up data can be modified later in the central UI if needed, without modifying the _rollup id_ portion of the `agent.id` which is used for storing and querying the roll up data.
