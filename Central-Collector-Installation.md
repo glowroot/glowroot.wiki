@@ -98,7 +98,7 @@ Multiple rollup levels are supported, e.g. `My Cluster::Amazon West (Oregon)::AB
 
 ## Agent communication over HTTPS?
 
-_Note: This is only supported when the agent is running in Java 7 or later._
+_Note: This is only supported from agents running under Java 7 or later._
 
 1. Set `grpc.httpsPort` in the `glowroot-central.properties` file.
 
