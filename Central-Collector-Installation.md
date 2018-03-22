@@ -57,9 +57,11 @@ You can install the central collector as either a standalone executable jar file
 
 1. Set `ui.https=true` in the `glowroot-central.properties` file.
 
-2. Place your certificate and private key in the `glowroot-central` directory, with filenames `ui-cert.pem` and `ui-key.pem`, where `ui-cert.pem` is an X.509 certificate chain file in PEM format, and `ui-key.pem` is a PKCS#8 private key file in PEM format without a passphrase.
+2. Place your certificate and private key in the `glowroot-central` directory, with filenames `ui-cert.pem` and `ui-key.pem`, where `ui-cert.pem` is a PEM encoded X.509 certificate chain, and `ui-key.pem` is a PEM encoded PKCS#8 private key without a passphrase.
 
-   _Note:_ A self signed certificate can be generated at the command line meeting the above requirements using: `openssl req -new -x509 -nodes -days 365 -out ui-cert.pem -keyout ui-key.pem`.
+   _Note:_ A private key and self signed certificate can be generated at the command line meeting these requirements using: `openssl req -new -x509 -nodes -days 365 -out ui-cert.pem -keyout ui-key.pem`.
+
+   _Note:_ For tips on converting an existing private key and X.509 certificate chain to the required format, see [Private key and X.509 certificate chain tips](https://github.com/glowroot/glowroot/wiki/Private-key-and-X.509-certificate-chain-tips).
 
    _Note:_ If you want to use the same certificate and private key files for both the UI and agent communication, name them `cert.pem` and `key.pem`.
 
@@ -102,9 +104,11 @@ _Note: This is only supported from agents running under Java 7 or later._
 
 1. Set `grpc.httpsPort` in the `glowroot-central.properties` file.
 
-2. Place your certificate and private key in the `glowroot-central` directory, with filenames `grpc-cert.pem` and `grpc-key.pem`, where `grpc-cert.pem` is an X.509 certificate chain file in PEM format, and `grpc-key.pem` is a PKCS#8 private key file in PEM format without a passphrase.
+2. Place your certificate and private key in the `glowroot-central` directory, with filenames `grpc-cert.pem` and `grpc-key.pem`, where `grpc-cert.pem` is a PEM encoded X.509 certificate chain, and `grpc-key.pem` is a PEM encoded PKCS#8 private key without a passphrase.
 
-   _Note:_ A self signed certificate can be generated at the command line meeting the above requirements using: `openssl req -new -x509 -nodes -days 365 -out grpc-cert.pem -keyout grpc-key.pem`.
+   _Note:_ A private key and self signed certificate can be generated at the command line meeting these requirements using: `openssl req -new -x509 -nodes -days 365 -out grpc-cert.pem -keyout grpc-key.pem`.
+
+   _Note:_ For tips on converting an existing private key and X.509 certificate chain to the required format, see [Private key and X.509 certificate chain tips](https://github.com/glowroot/glowroot/wiki/Private-key-and-X.509-certificate-chain-tips).
 
    _Note:_ If you want to use the same certificate and private key files for both the UI and agent communication, name them `cert.pem` and `key.pem`.
 
