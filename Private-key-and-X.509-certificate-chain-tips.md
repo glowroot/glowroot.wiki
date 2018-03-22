@@ -28,7 +28,7 @@ Here are some tips for getting your private key and X.509 certificate chain into
   openssl pkcs8 -in myprivatekey -topk8 -nocrypt -out ui-key.pem
   ```
 
-* If your private key is a binary file, then you need to convert it from DER encoding to PEM encoding using [openssl pkcs8](https://www.openssl.org/docs/manmaster/man1/pkcs8.html), e.g.
+* If your private key is a binary file, then you need to convert it from DER encoding to PEM encoded PKCS#8 format private key using [openssl pkcs8](https://www.openssl.org/docs/manmaster/man1/pkcs8.html), e.g.
 
   ```
   openssl pkcs8 -inform DER -in myprivatekey -topk8 -nocrypt -out ui-key.pem
