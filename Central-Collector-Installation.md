@@ -4,6 +4,7 @@
 * [Central collector installation](#central-collector-installation)
   * [Option 1: Running as a standalone executable jar](#option-1-running-as-a-standalone-executable-jar)
   * [Option 2: Running in your favorite servlet container](#option-2-running-in-your-favorite-servlet-container)
+  * [Option 3: Running in a docker container](#option-3-running-in-a-docker-container)
 * [UI over HTTPS?](#ui-over-https)
 * [Agent installation](#agent-installation)
 * [Roll up data across multiple agents?](#roll-up-data-across-multiple-agents)
