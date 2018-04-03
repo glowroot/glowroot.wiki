@@ -17,7 +17,7 @@
 
 ## Central collector installation
 
-You can install the central collector as either a standalone executable jar file, or as a war file deployed in your favorite servlet container.
+You can install the central collector as either a standalone executable jar file, as a war file deployed in your favorite servlet container, or as a docker container.
 
 ### Option 1: Running as a standalone executable jar
 
@@ -52,6 +52,24 @@ You can install the central collector as either a standalone executable jar file
    The central UI will be available via your servlet container.
 
    The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in the `glowroot-central.properties` file).
+
+### Option 3: Running in a docker container
+
+1. Run Cassandra, e.g.
+
+   ```
+   docker run --name mycassandra -d cassandra
+   ```
+
+2. Run the central collector, e.g.
+
+   ```
+   docker run --name myglowroot \
+              --link mycassandra:cassandra \
+              --publish 0.0.0.0:4000:4000 \
+              --publish 0.0.0.0:8181:8181 \
+              glowroot/glowroot-central:0.10.6
+   ```
 
 ## UI over HTTPS?
 
