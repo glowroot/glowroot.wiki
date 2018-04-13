@@ -4,6 +4,7 @@ Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application 
 * [JBoss EAP 7](#jboss-eap-7)
 * [Jetty 9](#jetty-9)
 * [Payara](#payara)
+* [Tomcat 8](#tomcat-8)
 * [WebSphere 8](#websphere-8)
 
 
@@ -68,6 +69,7 @@ Add these lines to `start.ini`
 -javaagent:/path/to/glowroot/glowroot.jar
 ```
 
+
 # Payara
 
 For Payara 4.x and Payara 5.x, add `-javaagent:/path/to/glowroot/glowroot.jar` to the final line of `bin/asadmin` after the `-jar` argument, e.g.:
@@ -76,6 +78,41 @@ For Payara 4.x and Payara 5.x, add `-javaagent:/path/to/glowroot/glowroot.jar` t
 exec "$JAVA" -jar -javaagent:/path/to/glowroot/glowroot.jar "$AS_INSTALL_LIB/client/appserver-cli.jar" "$@"
 ```
 Save the file and (re)start the server.
+
+
+# Tomcat 8 (Linux)
+
+## Tomcat installed via `apt-get` or `yum`
+
+If you installed Tomcat via `apt-get` or `yum`, then you should have a file `/etc/tomcat8/tomcat8.conf`.  Modify that file and add `-javaagent:/path/to/glowroot/glowroot.jar` to the `JAVA_OPTS`.
+
+## Tomcat installed via download and unzip
+
+If you installed Tomcat via download and unzip from [https://tomcat.apache.org](https://tomcat.apache.org), then you should have a file `<tomcat>/bin/catalina.sh`.  Create a new file in the same directory named `<tomcat>/bin/setenv.sh` with the following content:
+
+```
+CATALINA_OPTS=-javaagent:/path/to/glowroot/glowroot.jar
+```
+
+If the file `<tomcat>/bin/setenv.sh` already exists, then modify that file and add `-javaagent:/path/to/glowroot/glowroot.jar` to `CATALINA_OPTS`.
+
+
+# Tomcat 8 (Windows)
+
+## Running Tomcat from the command line
+
+You should have a file `<tomcat>/bin/catalina.bat`.  Create a new file in the same directory named `<tomcat>/bin/setenv.bat` with the following content:
+
+```
+CATALINA_OPTS=-javaagent:/path/to/glowroot/glowroot.jar
+```
+
+If the file `<tomcat>/bin/setenv.bat` already exists, then modify that file and add `-javaagent:/path/to/glowroot/glowroot.jar` to `CATALINA_OPTS`.
+
+## Running Tomcat as a Windows service
+
+You should have a file `<tomcat>/bin/tomcat8w.exe`.  Run it and add `-javaagent:/path/to/glowroot/glowroot.jar` to the `Java Options` under the `Java` tab.
+
 
 # WebSphere 8
 
