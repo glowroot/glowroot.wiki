@@ -12,16 +12,16 @@ Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application 
 
 ## Standalone server
 
-Add `-javaagent:/path/to/glowroot/glowroot.jar` to the existing `JAVA_OPTS` environment variable in the file `JBOSS_HOME/bin/standalone.conf` (Linux) or `JBOSS_HOME/bin/standalone.conf.bat` (Windows), e.g.
+Add `-javaagent:path/to/glowroot.jar` to the existing `JAVA_OPTS` environment variable in the file `JBOSS_HOME/bin/standalone.conf` (Linux) or `JBOSS_HOME/bin/standalone.conf.bat` (Windows), e.g.
 
 <pre><code>    ...
-    JAVA_OPTS="<b>-javaagent:/path/to/glowroot/glowroot.jar</b> -Xms1303m -Xmx1303m ..."
+    JAVA_OPTS="<b>-javaagent:path/to/glowroot.jar</b> -Xms1303m -Xmx1303m ..."
     ...
 </code></pre>
 
 ## Domain server
 
-Add `-javaagent:/path/to/glowroot/glowroot.jar` to the existing `jvm-options` in `JBOSS_HOME/domain/configuration/host.xml`, e.g.
+Add `-javaagent:path/to/glowroot.jar` to the existing `jvm-options` in `JBOSS_HOME/domain/configuration/host.xml`, e.g.
 
 <pre><code>    ...
     &lt;jvms&gt;
@@ -29,7 +29,7 @@ Add `-javaagent:/path/to/glowroot/glowroot.jar` to the existing `jvm-options` in
             &lt;heap size="64m" max-size="256m"/&gt;
             &lt;jvm-options&gt;
                 &lt;option value="-server"/&gt;
-                <b>&lt;option value="-javaagent:/path/to/glowroot/glowroot.jar"/&gt;</b>
+                <b>&lt;option value="-javaagent:path/to/glowroot.jar"/&gt;</b>
                 &lt;option value="-XX:MetaspaceSize=96m"/&gt;
                 &lt;option value="-XX:MaxMetaspaceSize=256m"/&gt;
             &lt;/jvm-options&gt;
@@ -66,16 +66,16 @@ Add these lines to `start.ini`
 
 ```
 --exec
--javaagent:/path/to/glowroot/glowroot.jar
+-javaagent:path/to/glowroot.jar
 ```
 
 
 # Payara
 
-For Payara 4.x and Payara 5.x, add `-javaagent:/path/to/glowroot/glowroot.jar` to the final line of `bin/asadmin` after the `-jar` argument, e.g.:
+For Payara 4.x and Payara 5.x, add `-javaagent:path/to/glowroot.jar` to the final line of `bin/asadmin` after the `-jar` argument, e.g.:
 
 ```
-exec "$JAVA" -jar -javaagent:/path/to/glowroot/glowroot.jar "$AS_INSTALL_LIB/client/appserver-cli.jar" "$@"
+exec "$JAVA" -jar -javaagent:path/to/glowroot.jar "$AS_INSTALL_LIB/client/appserver-cli.jar" "$@"
 ```
 Save the file and (re)start the server.
 
@@ -84,17 +84,17 @@ Save the file and (re)start the server.
 
 ## Tomcat installed via `apt-get` or `yum`
 
-If you installed Tomcat via `apt-get` or `yum`, then you should have a file `/etc/tomcat8/tomcat8.conf`.  Modify that file and add `-javaagent:/path/to/glowroot/glowroot.jar` to the `JAVA_OPTS`.
+If you installed Tomcat via `apt-get` or `yum`, then you should have a file `/etc/tomcat8/tomcat8.conf`.  Modify that file and add `-javaagent:path/to/glowroot.jar` to the `JAVA_OPTS`.
 
 ## Tomcat installed via download and unzip
 
 If you installed Tomcat via download and unzip from [https://tomcat.apache.org](https://tomcat.apache.org), then you should have a file `<tomcat>/bin/catalina.sh`.  Create a new file in the same directory named `<tomcat>/bin/setenv.sh` with the following content:
 
 ```
-CATALINA_OPTS=-javaagent:/path/to/glowroot/glowroot.jar
+CATALINA_OPTS=-javaagent:path/to/glowroot.jar
 ```
 
-If the file `<tomcat>/bin/setenv.sh` already exists, then modify that file and add `-javaagent:/path/to/glowroot/glowroot.jar` to `CATALINA_OPTS`.
+If the file `<tomcat>/bin/setenv.sh` already exists, then modify that file and add `-javaagent:path/to/glowroot.jar` to `CATALINA_OPTS`.
 
 
 # Tomcat 8 (Windows)
@@ -104,14 +104,14 @@ If the file `<tomcat>/bin/setenv.sh` already exists, then modify that file and a
 You should have a file `<tomcat>/bin/catalina.bat`.  Create a new file in the same directory named `<tomcat>/bin/setenv.bat` with the following content:
 
 ```
-set CATALINA_OPTS=-javaagent:/path/to/glowroot/glowroot.jar
+set CATALINA_OPTS=-javaagent:path/to/glowroot.jar
 ```
 
-If the file `<tomcat>/bin/setenv.bat` already exists, then modify that file and add `-javaagent:/path/to/glowroot/glowroot.jar` to `CATALINA_OPTS`.
+If the file `<tomcat>/bin/setenv.bat` already exists, then modify that file and add `-javaagent:path/to/glowroot.jar` to `CATALINA_OPTS`.
 
 ## Running Tomcat as a Windows service
 
-You should have a file `<tomcat>/bin/tomcat8w.exe`.  Run it and add `-javaagent:/path/to/glowroot/glowroot.jar` to the `Java Options` under the `Java` tab.
+You should have a file `<tomcat>/bin/tomcat8w.exe`.  Run it and add `-javaagent:path/to/glowroot.jar` to the `Java Options` under the `Java` tab.
 
 
 # WebSphere 8
