@@ -104,7 +104,7 @@ If the file `<tomcat>/bin/setenv.sh` already exists, then modify that file and a
 You should have a file `<tomcat>/bin/catalina.bat`.  Create a new file in the same directory named `<tomcat>/bin/setenv.bat` with the following content:
 
 ```
-CATALINA_OPTS=-javaagent:/path/to/glowroot/glowroot.jar
+set CATALINA_OPTS=-javaagent:/path/to/glowroot/glowroot.jar
 ```
 
 If the file `<tomcat>/bin/setenv.bat` already exists, then modify that file and add `-javaagent:/path/to/glowroot/glowroot.jar` to `CATALINA_OPTS`.
