@@ -84,14 +84,18 @@ Save the file and (re)start the server.
 
 ## Tomcat installed via `apt-get` or `yum`
 
-If you installed Tomcat via `apt-get` or `yum`, then you should have a file `/etc/tomcat8/tomcat8.conf`.  Modify that file and add `-javaagent:path/to/glowroot.jar` to the `JAVA_OPTS`.
+If you installed Tomcat via `apt-get` or `yum`, then you should have a file `/etc/tomcat8/tomcat8.conf`.  Add this line to the end of that file:
+
+```
+JAVA_OPTS="$JAVA_OPTS -javaagent:path/to/glowroot.jar"
+```
 
 ## Tomcat installed via download and unzip
 
 If you installed Tomcat via download and unzip from [https://tomcat.apache.org](https://tomcat.apache.org), then you should have a file `<tomcat>/bin/catalina.sh`.  Create a new file in the same directory named `<tomcat>/bin/setenv.sh` with the following content:
 
 ```
-CATALINA_OPTS=-javaagent:path/to/glowroot.jar
+CATALINA_OPTS="$CATALINA_OPTS -javaagent:path/to/glowroot.jar"
 ```
 
 If the file `<tomcat>/bin/setenv.sh` already exists, then modify that file and add `-javaagent:path/to/glowroot.jar` to `CATALINA_OPTS`.
@@ -104,7 +108,7 @@ If the file `<tomcat>/bin/setenv.sh` already exists, then modify that file and a
 You should have a file `<tomcat>/bin/catalina.bat`.  Create a new file in the same directory named `<tomcat>/bin/setenv.bat` with the following content:
 
 ```
-set CATALINA_OPTS=-javaagent:path/to/glowroot.jar
+set CATALINA_OPTS=%CATALINA_OPTS% -javaagent:path/to/glowroot.jar
 ```
 
 If the file `<tomcat>/bin/setenv.bat` already exists, then modify that file and add `-javaagent:path/to/glowroot.jar` to `CATALINA_OPTS`.
