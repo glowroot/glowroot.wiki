@@ -4,7 +4,8 @@ Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application 
 * [JBoss EAP 7](#jboss-eap-7)
 * [Jetty 9](#jetty-9)
 * [Payara](#payara)
-* [Tomcat 8](#tomcat-8-linux)
+* [Tomcat 8 (Linux)](#tomcat-8-linux)
+* [Tomcat 8 (Windows)](#tomcat-8-windows)
 * [WebSphere 8](#websphere-8)
 
 
