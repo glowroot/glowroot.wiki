@@ -111,6 +111,12 @@ You should have a file `<tomcat>/bin/catalina.bat`.  Create a new file in the sa
 set CATALINA_OPTS=%CATALINA_OPTS% -javaagent:path/to/glowroot.jar
 ```
 
+Quotes are not necessary, but if you want to include them, the proper placement is:
+
+```
+set "CATALINA_OPTS=%CATALINA_OPTS% -javaagent:path/to/glowroot.jar"
+```
+
 If the file `<tomcat>/bin/setenv.bat` already exists, then modify that file and add `-javaagent:path/to/glowroot.jar` to `CATALINA_OPTS`.
 
 ## Running Tomcat as a Windows service
