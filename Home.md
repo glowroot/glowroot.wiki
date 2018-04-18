@@ -1,4 +1,6 @@
-**[[Agent Installation]]**
+**[[Agent Installation (with Embedded Collector)]]**
+
+**[[Agent Installation (for Central Collector)]]**
 
 **[[Agent Upgrade]]**
 
