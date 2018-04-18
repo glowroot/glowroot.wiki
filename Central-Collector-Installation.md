@@ -90,7 +90,7 @@ You can install the central collector as either a standalone executable jar file
 
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)].
 
-3. Check that the user account that runs the JVM has write access to the glowroot folder.
+3. Check that the user account that runs the JVM has write access to the glowroot directory [if you are running on Windows and don't know how to check this, it probably means you can skip this step safely].
 
 4. Create a file named `glowroot.properties` in the agent directory (the same directory that contains the `glowroot.jar` file):
 
