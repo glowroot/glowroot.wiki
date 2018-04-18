@@ -1,6 +1,6 @@
 ## Requirements
 
-* Java 6+
+* Java 6+ _(Note: Java 7+ is required if you want to use [HTTPS between the agent and central collector](#https-between-the-agent-and-central-collector))_
 
 ## Installation
 
@@ -35,7 +35,7 @@ Specifying a _rollup id_ only, e.g. `agent.id=My Cluster::`, will cause the host
 
 Multiple rollup levels are supported, e.g. `My Cluster::Amazon West (Oregon)::ABC` or `My Cluster::Amazon West (Oregon)::`.
 
-## Agent communication over HTTPS?
+## HTTPS between the agent and central collector?
 
 _Note: This is only supported from agents running under Java 7 or later._
 
