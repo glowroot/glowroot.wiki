@@ -59,9 +59,9 @@ _Note: This is only supported from agents running under Java 7 or later._
 
    * Import the certificate (or the CA certificate) into the JVM's default trust store (e.g. `keytool -import -alias glowroot-grpc -file grpc-cert.pem -keystore "$JAVA_HOME/jre/lib/security/cacerts" -storepass changeit`, where the alias can be anything you want).  See 
 
-## Multiple agents on one box?
+## Monitoring multiple JVM processes on one box?
 
-If you want to run multiple agents on one box from the same agent installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent's configuration and data.
+If you want to monitor multiple JVM processes on one box from the same agent installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent's configuration and data.
 
 The specified `glowroot.agent.id` is then used instead of the `agent.id` property in the agent `glowroot.properties` file. 
 
