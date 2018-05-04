@@ -122,7 +122,7 @@ If the file `<tomcat>/bin/setenv.bat` already exists, then modify that file and 
 
 ## Running Tomcat as a Windows service
 
-You should have a file `<tomcat>/bin/tomcat8w.exe`.  Run it and add `-javaagent:path/to/glowroot.jar` to the `Java Options` under the `Java` tab.
+You should have a file `<tomcat>/bin/tomcat8w.exe`.  Run that executable and add `-javaagent:path/to/glowroot.jar` to the `Java Options` under the `Java` tab.
 
 
 # WebSphere 8
