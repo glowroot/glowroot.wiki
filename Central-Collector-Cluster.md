@@ -57,7 +57,7 @@ jgroups.password=
 
 ### Option 3: Custom jgroups configuration
 
-For more control, the `jgroups.configurationFile` property can point to your own jgroups configuration file (under your `glowroot-central` directory). See the [JGroups documentation](http://www.jgroups.org/manual4/index.html#_transport_protocols) for details on the jgroups configuration file format, and see the glowroot provided jgroups configuration files used above, [jgroups-tcp.xml](https://github.com/glowroot/glowroot/blob/v0.10.10/central/src/main/resources/jgroups-tcp.xml) and [jgroups-udp.xml](https://github.com/glowroot/glowroot/blob/v0.10.10/central/src/main/resources/jgroups-udp.xml).
+For more control, the `jgroups.configurationFile` property can point to your own jgroups configuration file (under your `glowroot-central` directory). See the [JGroups documentation](http://www.jgroups.org/manual4/index.html#_transport_protocols) for details on the jgroups configuration file format, and see the glowroot provided jgroups configuration files used above, [jgroups-tcp.xml](https://github.com/glowroot/glowroot/blob/v0.10.11/central/src/main/resources/jgroups-tcp.xml) and [jgroups-udp.xml](https://github.com/glowroot/glowroot/blob/v0.10.11/central/src/main/resources/jgroups-udp.xml).
 
 ## Load balancing for the UI
 
