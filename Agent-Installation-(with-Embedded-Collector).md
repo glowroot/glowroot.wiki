@@ -27,8 +27,8 @@ tmp.dir=
 data.dir=
 ```
 
-## Monitoring multiple JVM processes on one box?
+## Running multiple agents on a single box?
 
-If you want to monitor multiple JVM processes on one box from the same agent installation, you need to add `-Dglowroot.agent.id=...` to your JVM args. The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent. The agent will create a subdirectory based on the `glowroot.agent.id` property (under the glowroot directory) to store the agent's configuration and data.
+If you want to run multiple agents on a single box, you need to add `-Dglowroot.agent.id=...` to your JVM args so that each agent can create and use a separate directory under the glowroot directory to store its local configuration and data (the subdirectory name is based on the `glowroot.agent.id` property). The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent.
 
 Also, each agent will need a unique Glowroot UI port, which can be configured either under Glowroot UI > Configuration > Web, or directly in `admin.json` (under the agent's subdirectory) after that file is created on first startup
