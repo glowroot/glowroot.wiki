@@ -7,6 +7,7 @@ Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application 
 * [Tomcat 8 (Linux)](#tomcat-8-linux)
 * [Tomcat 8 (Windows)](#tomcat-8-windows)
 * [WebSphere 8](#websphere-8)
+* [Spring Boot](#spring-boot)
 
 
 # JBoss EAP 7
@@ -139,3 +140,14 @@ add
 -javaagent:path/to/glowroot.jar in "Generic JVM arguments " 
 ```
 save and restart the application server. 
+
+
+# Spring Boot
+
+Add the JVM arg `-javaagent:path/to/glowroot.jar` somewhere before `-jar <myapp.jar>`, e.g.
+
+```
+java -javaagent:path/to/glowroot.jar -jar myapp.jar
+```
+
+(args placed after `-jar <myapp.jar>` are passed to the app as program args).
