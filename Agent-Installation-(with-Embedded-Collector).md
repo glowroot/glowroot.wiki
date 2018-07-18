@@ -12,8 +12,26 @@
 
 ## Optional post-installation steps:
 
-* By default, the Glowroot UI binds to `127.0.0.1` and is only accessible from localhost. If you wish to access the Glowroot UI from remote machines, change the bind address to `0.0.0.0` under Glowroot UI > Configuration > Web. Alternatively, the bind address can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after that file is created on first startup.
-* The port that the Glowroot UI listens on can be configured under Glowroot UI > Configuration > Web. Alternatively, the port can be changed directly in `admin.json` (in the same directory as `glowroot.jar`) after this file is created on first startup.
+* By default, the Glowroot UI binds to `127.0.0.1` and is only accessible from localhost. If you wish to access the Glowroot UI from remote machines, change the bind address to `0.0.0.0` under Glowroot UI > Configuration > Web. Alternatively, the bind address can be changed by creating (or editing) `admin.json` (in the same directory as `glowroot.jar`), e.g.
+
+    ```
+    {
+      "web": {
+        "bindAddress": "0.0.0.0"
+      }
+    }
+    ```
+
+* The port that the Glowroot UI listens on can be configured under Glowroot UI > Configuration > Web. Alternatively, the port can be changed by creating (or editing) `admin.json` (in the same directory as `glowroot.jar`), e.g.
+
+    ```
+    {
+      "web": {
+        "port": 12345
+      }
+    }
+    ```
+
 * Authentication for the Glowroot UI can be configured under Glowroot UI > Configuration > Users/Roles
 
 ## Changing up the directory locations?
