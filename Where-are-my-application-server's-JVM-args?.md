@@ -7,6 +7,7 @@ Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application 
 * [Tomcat 8 (Linux)](#tomcat-8-linux)
 * [Tomcat 8 (Windows)](#tomcat-8-windows)
 * [WebSphere 8](#websphere-8)
+* [OpenLiberty 18](#openliberty-18)
 * [Spring Boot](#spring-boot)
 
 
@@ -137,9 +138,19 @@ Java and Process Management > Process definition >  Java Virtual Machine
 ```
 add 
 ```
--javaagent:path/to/glowroot.jar in "Generic JVM arguments " 
+-javaagent:path/to/glowroot.jar
 ```
-save and restart the application server. 
+in "Generic JVM arguments".
+
+Then save and restart the application server.
+
+
+# OpenLiberty 18
+
+Create a new file `jvm.options` in the server directory (e.g. <openliberty>/usr/servers/defaultServer), and add this line:
+```
+-javaagent:path/to/glowroot/glowroot.jar
+```
 
 
 # Spring Boot
