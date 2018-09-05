@@ -59,6 +59,16 @@ _Note: This is only supported from agents running under Java 7 or later._
 
    * Import the certificate (or the CA certificate) into the JVM's default trust store (e.g. `keytool -import -alias glowroot-grpc -file grpc-cert.pem -keystore "$JAVA_HOME/jre/lib/security/cacerts" -storepass changeit`, where the alias can be anything you want).  See 
 
+## Changing up the directory locations?
+
+The location of config files, log files and temp files can be changed by adding these to the agent `glowroot.properties` file:
+
+```
+conf.dir=
+log.dir=
+tmp.dir=
+```
+
 ## Running multiple agents on a single box?
 
 If you want to run multiple agents on a single box, you need to add `-Dglowroot.agent.id=...` to your JVM args so that each agent can create and use a separate directory under the glowroot directory to store its local configuration (the subdirectory name is based on the `glowroot.agent.id` property).
