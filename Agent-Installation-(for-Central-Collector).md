@@ -55,7 +55,7 @@ _Note: This is only supported from agents running under Java 7 or later._
 
 5. If the certificate is self-signed, or signed by a Certificate Authority that is not in the JVM's cacerts file, then you will need to do one of the following:
 
-   * Create a file named `trusted-root-certs.pem` in the glowroot agent directory that contains the certificate (or the CA certificate), or
+   * Create a file named `grpc-trusted-root-certs.pem` in the glowroot agent directory that contains the certificate (or the CA certificate), or
 
    * Import the certificate (or the CA certificate) into the JVM's default trust store (e.g. `keytool -import -alias glowroot-grpc -file grpc-cert.pem -keystore "$JAVA_HOME/jre/lib/security/cacerts" -storepass changeit`, where the alias can be anything you want).  See 
 
