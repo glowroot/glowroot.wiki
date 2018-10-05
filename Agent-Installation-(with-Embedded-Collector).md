@@ -56,3 +56,15 @@ multi.dir=true
 And you need to add `-Dglowroot.agent.id=...` to your JVM args so that each agent can create and use a separate directory under the glowroot directory to store its local configuration and data (the subdirectory name is based on the `glowroot.agent.id` property). The specified `glowroot.agent.id` can be any text, it just needs to be unique per agent.
 
 Also, each agent will need a unique Glowroot UI port, which can be configured either under Glowroot UI > Configuration > Web, or directly in `admin.json` (under the agent's subdirectory) after that file is created on first startup.
+
+## config-default.json?
+
+When the agent starts, if there is no `config.json` file, it will look for a `config-default.json` file in the following locations:
+
+* The agent configuration directory (the same directory where the `config.json` file would be created)
+* The parent of the agent configuration directory (if you are [running multiple agents on a single box](#running-multiple-agents-on-a-single-box))
+* The glowroot installation directory (if it is different from the two above directories)
+
+If a `config-default.json` file is found, then that file is used to populate the initial `config.json`.
+
+If a `config-default.json` file is not found, then the factory default agent configuration is used to populate the initial `config.json`.
