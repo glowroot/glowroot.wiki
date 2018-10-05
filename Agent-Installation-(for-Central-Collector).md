@@ -89,7 +89,7 @@ When the agent starts, if there is no `config.json` file, it will look for a `co
 
 * The agent configuration directory (the same directory where the `config.json` file would be created)
 * The parent of the agent configuration directory if you are [running multiple agents on a single box](#running-multiple-agents-on-a-single-box)
-* The glowroot installation directory if it is different from the two above directories
+* The glowroot installation directory if it is different from the two directories above
 
 If a `config-default.json` file is found, then that file is used to populate the initial `config.json`.
 
