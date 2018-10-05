@@ -82,3 +82,15 @@ and you need to add `-Dglowroot.agent.id=...` to your JVM args so that each agen
 The specified `glowroot.agent.id` is then used instead of the `agent.id` property in the agent `glowroot.properties` file. 
 
 `collector.address` is still read from the agent `glowroot.properties` file, but can be overridden per agent if needed by adding `-Dglowroot.collector.address=...` to your JVM args.
+
+## config-default.json?
+
+When the agent starts, if there is no `config.json` file, it will look for a `config-default.json` file in the following locations:
+
+* The agent configuration directory (the same directory where the `config.json` file would be created)
+* The parent of the agent configuration directory (if you are [running multiple agents on a single box](#running-multiple-agents-on-a-single-box))
+* The glowroot installation directory (if it is different from the two above directories)
+
+If a `config-default.json` file is found, then that file is used to populate the initial `config.json`.
+
+If a `config-default.json` file is not found, then the factory default agent configuration is used to populate the initial `config.json`.
