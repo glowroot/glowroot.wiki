@@ -24,7 +24,9 @@ You can install the central collector as either a standalone executable jar file
 
 3. The first time the central collector connects to Cassandra it will create the keyspace and schema. The keyspace will be created with `replication = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 }`. If you are running a Cassandra cluster and wish to change this, either create the keyspace before starting the central collector for the first time, or alter the replication strategy after the central collector creates the keyspace.
 
-4. From inside the glowroot-central directory, run `java -jar glowroot-central.jar`.
+4. If you want to set a username and password before starting up, run `java -jar glowroot-central.jar setup-admin-user <username> <password>` from inside the glowroot-central directory.
+
+5. From inside the glowroot-central directory, run `java -jar glowroot-central.jar`.
 
    The central UI will be available at [http://localhost:4000](http://localhost:4000).  This port is configurable under Glowroot UI > Configuration > Web.
 
