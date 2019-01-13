@@ -3,7 +3,7 @@ Collected tips for adding `-javaagent:path/to/glowroot.jar` to your application 
 
 * [JBoss EAP 7](#jboss-eap-7)
 * [Jetty 9](#jetty-9)
-* [Payara](#payara)
+* [Payara 5](#payara-5)
 * [Tomcat 8 (Linux)](#tomcat-8-linux)
 * [Tomcat 8 (Windows)](#tomcat-8-windows)
 * [WebSphere 8](#websphere-8)
@@ -73,14 +73,17 @@ Add these lines to `start.ini`
 ```
 
 
-# Payara
+# Payara 5
 
-For Payara 4.x and Payara 5.x, add `-javaagent:path/to/glowroot.jar` to the final line of `bin/asadmin` after the `-jar` argument, e.g.:
+Add `-javaagent:path/to/glowroot.jar` to the existing `jvm-options` in `glassfish/domains/domain1/config/domain.xml`, e.g.
 
-```
-exec "$JAVA" -jar -javaagent:path/to/glowroot.jar "$AS_INSTALL_LIB/client/appserver-cli.jar" "$@"
-```
-Save the file and (re)start the server.
+<pre><code>    ...
+    &lt;java-config ...&gt;
+        <b>&lt;jvm-options&gt;-javaagent:path/to/glowroot.jar&lt;/jvm-options&gt;</b>
+        ...
+    &lt;/java-config&gt;
+    ...
+</code></pre>
 
 
 # Tomcat 8 (Linux)
