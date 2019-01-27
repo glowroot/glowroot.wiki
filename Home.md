@@ -10,6 +10,6 @@
 
 **[[Central Collector Cluster]]**
 
-**[[How to : Batch application instrumentation]]**
+**[[Batch application instrumentation]]**
 
 **[[Troubleshooting Tips]]**
