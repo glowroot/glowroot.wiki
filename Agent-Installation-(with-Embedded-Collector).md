@@ -45,6 +45,16 @@ tmp.dir=
 data.dir=
 ```
 
+You could also specify locations on Java command line, next to javaagent
+
+```
+-javaagent:/path/to/glowroot.jar \
+-Dglowroot.conf.dir=/path/to/glowroot/confdir \
+-Dglowroot.log.dir=/path/to/glowroot/datadir \
+-Dglowroot.log.dir=/path/to/glowroot/logdir \
+-Dglowroot.tmp.dir=/path/to/glowroot/tmpdir
+``` 
+
 ## Running multiple agents on a single box?
 
 If you want to run multiple agents on a single box, you need to create a file named `glowroot.properties` in the agent directory (the same directory that contains the `glowroot.jar` file), and add this to the file:
