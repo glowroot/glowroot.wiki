@@ -107,5 +107,6 @@ You could also define glowroot properties directly on Java command line, next to
 -Dglowroot.tmp.dir=/path/to/glowroot/tmpdir \
 -Dglowroot.multi.dir=true \
 -Dglowroot.agent.id=web-service \
--Dglowroot.agent.rollup.id=production
+-Dglowroot.agent.rollup.id=production \
+-Dglowroot.collector.address=central.example.org:8181
 ``` 
