@@ -69,16 +69,6 @@ log.dir=
 tmp.dir=
 ```
 
-You could also specify locations on Java command line, next to javaagent
-
-```
--javaagent:/path/to/glowroot.jar \
--Dglowroot.conf.dir=/path/to/glowroot/confdir \
--Dglowroot.log.dir=/path/to/glowroot/datadir \
--Dglowroot.log.dir=/path/to/glowroot/logdir \
--Dglowroot.tmp.dir=/path/to/glowroot/tmpdir
-``` 
-
 ## Running multiple agents on a single box?
 
 If you want to run multiple agents on a single box, you need to add this to the agent `glowroot.properties` file:
@@ -104,3 +94,18 @@ When the agent starts, if there is no `config.json` file, it will look for a `co
 If a `config-default.json` file is found, then that file is used to populate the initial `config.json`.
 
 If a `config-default.json` file is not found, then the factory default agent configuration is used to populate the initial `config.json`.
+
+## Glowroot properties and command line
+
+You could also define glowroot properties directly on Java command line, next to javaagent
+
+```
+-javaagent:/path/to/glowroot.jar \
+-Dglowroot.conf.dir=/path/to/glowroot/confdir \
+-Dglowroot.log.dir=/path/to/glowroot/datadir \
+-Dglowroot.log.dir=/path/to/glowroot/logdir \
+-Dglowroot.tmp.dir=/path/to/glowroot/tmpdir \
+-Dglowroot.multi.dir=true \
+-Dglowroot.agent.id=web-service \
+-Dglowroot.agent.rollup.id=production
+``` 
