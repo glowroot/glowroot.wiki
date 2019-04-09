@@ -18,7 +18,7 @@ You can install the central collector as either a standalone executable jar file
 
 ### Option 1: Running as a standalone executable jar
 
-1. Download and unzip [glowroot-central-0.13.2-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.13.2/glowroot-central-0.13.2-dist.zip).
+1. Download and unzip [glowroot-central-0.13.3-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.13.3/glowroot-central-0.13.3-dist.zip).
 
 2. Configure the Cassandra connection in the `glowroot-central.properties` file.
 
@@ -34,7 +34,7 @@ You can install the central collector as either a standalone executable jar file
 
 ### Option 2: Running in your favorite servlet container
 
-1. Download [glowroot-central-0.13.2-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.13.2/glowroot-central-0.13.2-dist.war) and drop it into your servlet container.
+1. Download [glowroot-central-0.13.3-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.13.3/glowroot-central-0.13.3-dist.war) and drop it into your servlet container.
 
 2. Create a directory, e.g. `path/to/glowroot-central`.
 
@@ -67,7 +67,7 @@ You can install the central collector as either a standalone executable jar file
               --link mycassandra:cassandra \
               --publish 0.0.0.0:4000:4000 \
               --publish 0.0.0.0:8181:8181 \
-              glowroot/glowroot-central:0.13.2
+              glowroot/glowroot-central:0.13.3
    ```
 
 ## UI over HTTPS?
