@@ -42,6 +42,7 @@ The location of config files, log files, temp files and data files can be change
 conf.dir=
 log.dir=
 tmp.dir=
+# only for embedded mode
 data.dir=
 ```
 
@@ -50,7 +51,7 @@ You could also specify locations on Java command line, next to javaagent
 ```
 -javaagent:/path/to/glowroot.jar \
 -Dglowroot.conf.dir=/path/to/glowroot/confdir \
--Dglowroot.log.dir=/path/to/glowroot/datadir \
+-Dglowroot.data.dir=/path/to/glowroot/datadir \
 -Dglowroot.log.dir=/path/to/glowroot/logdir \
 -Dglowroot.tmp.dir=/path/to/glowroot/tmpdir
 ``` 
