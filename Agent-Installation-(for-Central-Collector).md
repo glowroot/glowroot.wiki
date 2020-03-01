@@ -4,7 +4,7 @@
 
 ## Installation
 
-1. Download and unzip [glowroot-0.13.5-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.13.5/glowroot-0.13.5-dist.zip).
+1. Download and unzip [glowroot-0.13.6-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.13.6/glowroot-0.13.6-dist.zip).
 
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)].
 
