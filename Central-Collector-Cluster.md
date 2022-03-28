@@ -4,6 +4,7 @@
   * [Option 1: Using TCP for discovery and communication](#option-1-using-tcp-for-discovery-and-communication)
   * [Option 2: Using UDP for discovery and communication](#option-2-using-udp-for-discovery-and-communication)
   * [Option 3: Custom jgroups configuration](#option-3-custom-jgroups-configuration)
+  * [For glowroot-central version 0.14 and above](#for-glowroot-central-version-0.14-and-above)
 * [Load balancing for the UI](#load-balancing-for-the-ui)
 * [Load balancing for the agents](#load-balancing-for-the-agents)
   * [Option 1: Client side load balancing (if using gRPC over HTTP)](#option-1-client-side-load-balancing-if-using-grpc-over-http)
@@ -15,6 +16,8 @@
 The central collector uses [jgroups](http://www.jgroups.org) to coordinate communication across multiple collector nodes (e.g. for session replication and cache invalidation).
 
 You configure jgroups in `glowroot-central.properties`.
+
+Starting from glowroot-central version 0.14 or above, please have a look at this section too.
 
 ### Option 1: Using TCP for discovery and communication
 
@@ -58,6 +61,24 @@ jgroups.password=
 ### Option 3: Custom jgroups configuration
 
 For more control, the `jgroups.configurationFile` property can point to your own jgroups configuration file (under your `glowroot-central` directory). See the [JGroups documentation](http://www.jgroups.org/manual4/index.html#_transport_protocols) for details on the jgroups configuration file format, and see the glowroot provided jgroups configuration files used above, [jgroups-tcp.xml](https://github.com/glowroot/glowroot/blob/v0.13.6/central/src/main/resources/jgroups-tcp.xml) and [jgroups-udp.xml](https://github.com/glowroot/glowroot/blob/v0.13.6/central/src/main/resources/jgroups-udp.xml).
+
+### For glowroot-central version 0.14 and above
+
+Starting with version 0.14, the property `jgroups.password` have been removed. Instead of using a password, the jgroups is now secured using a symmetric key stored in a java keystore. 
+
+To generate such a key, you can use the command below:
+
+`keytool -genseckey -alias myKey -keypass changeitagain -storepass changeit -keyalg AES -keysize 256 -keystore defaultStore.keystore -storetype JCEKS`
+
+Then, to use this symmetric key, glowroot-central.properties must define these entries:
+
+```
+jgroups.symEncryptAlgorithm=AES/CBC/PKCS5Padding
+jgroups.symEncryptKeystoreLocation=/path/to/defaultStore.keystore
+jgroups.symEncryptKeystorePassword=changeit
+jgroups.symEncryptKeyAlias=myKey
+jgroups.symEncryptKeyPassword=changeitagain
+```
 
 ## Load balancing for the UI
 
