@@ -4,7 +4,7 @@
   * [Option 1: Using TCP for discovery and communication](#option-1-using-tcp-for-discovery-and-communication)
   * [Option 2: Using UDP for discovery and communication](#option-2-using-udp-for-discovery-and-communication)
   * [Option 3: Custom jgroups configuration](#option-3-custom-jgroups-configuration)
-  * [For glowroot-central version 0.14 and above](#for-glowroot-central-version-0.14-and-above)
+  * [For glowroot-central version 0.14 and above](#for-glowroot-central-version-014-and-above)
 * [Load balancing for the UI](#load-balancing-for-the-ui)
 * [Load balancing for the agents](#load-balancing-for-the-agents)
   * [Option 1: Client side load balancing (if using gRPC over HTTP)](#option-1-client-side-load-balancing-if-using-grpc-over-http)
