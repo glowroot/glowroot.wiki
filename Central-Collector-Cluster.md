@@ -68,15 +68,15 @@ Starting with version 0.14, the property `jgroups.password` have been removed. I
 
 To generate such a key, you can use the command below:
 
-`keytool -genseckey -alias myKey -keypass changeitagain -storepass changeit -keyalg AES -keysize 256 -keystore defaultStore.keystore -storetype JCEKS`
+`keytool -genseckey -alias mykey -keypass changeitagain -storepass changeit -keyalg AES -keysize 256 -keystore jgroups.keystore -storetype JCEKS`
 
 Then, to use this symmetric key, glowroot-central.properties must define these entries:
 
 ```
 jgroups.symEncryptAlgorithm=AES/CBC/PKCS5Padding
-jgroups.symEncryptKeystoreLocation=/path/to/defaultStore.keystore
+jgroups.symEncryptKeystoreLocation=/path/to/jgroups.keystore
 jgroups.symEncryptKeystorePassword=changeit
-jgroups.symEncryptKeyAlias=myKey
+jgroups.symEncryptKeyAlias=mykey
 jgroups.symEncryptKeyPassword=changeitagain
 ```
 
