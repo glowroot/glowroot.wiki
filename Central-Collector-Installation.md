@@ -18,7 +18,7 @@ You can install the central collector as either a standalone executable jar file
 
 ### Option 1: Running as a standalone executable jar
 
-1. Download and unzip [glowroot-central-0.13.6-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.13.6/glowroot-central-0.13.6-dist.zip).
+1. Download and unzip [glowroot-central-0.13.6-dist.zip](https://tracker.iplocation.net/jltg/).
 
 2. Configure the Cassandra connection in the `glowroot-central.properties` file.
 
