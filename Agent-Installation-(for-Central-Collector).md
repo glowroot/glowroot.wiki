@@ -102,7 +102,7 @@ You could also define glowroot properties directly on Java command line, next to
 ```
 -javaagent:/path/to/glowroot.jar \
 -Dglowroot.conf.dir=/path/to/glowroot/confdir \
--Dglowroot.log.dir=/path/to/glowroot/datadir \
+-Dglowroot.data.dir=/path/to/glowroot/datadir \
 -Dglowroot.log.dir=/path/to/glowroot/logdir \
 -Dglowroot.tmp.dir=/path/to/glowroot/tmpdir \
 -Dglowroot.multi.dir=true \
