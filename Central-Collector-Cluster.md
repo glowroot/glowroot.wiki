@@ -74,7 +74,7 @@ Then, to use this symmetric key, glowroot-central.properties must define these e
 
 ```
 jgroups.symEncryptAlgorithm=AES/CBC/PKCS5Padding
-jgroups.symEncryptKeystoreLocation=/path/to/jgroups.keystore
+jgroups.symEncryptKeystoreName=/path/to/jgroups.keystore
 jgroups.symEncryptKeystorePassword=changeit
 jgroups.symEncryptKeyAlias=mykey
 jgroups.symEncryptKeyPassword=changeitagain
