@@ -9,8 +9,8 @@
 
 ## Requirements
 
-* Java 8 for running the central collector itself (agents can still be running under Java 6+)
-* Cassandra 2.1 or later
+* Java 11 for running the central collector itself (agents can still be running under Java 8+)
+* Cassandra 3.1 or later
 
 ## Central collector installation
 
