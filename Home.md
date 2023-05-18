@@ -6,6 +6,8 @@
 
 **[[Central Collector Installation]]**
 
+**[[Central Collector with Docker]]**
+
 **[[Central Collector Upgrade]]**
 
 **[[Central Collector Cluster]]**
