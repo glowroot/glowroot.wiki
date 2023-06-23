@@ -32,9 +32,9 @@ You can install the central collector as either a standalone executable jar file
 
    The central collector will listen for HTTP/2 connections from agents on port 8181 by default (this port is configurable in the `glowroot-central.properties` file).
 
-### Option 2: Running in your favorite servlet container
+### Option 2: Running in your favorite servlet container (Jakarta EE 9+)
 
-1. Download [glowroot-central-0.14.0-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.14.0/glowroot-central-0.14.0-dist.war) and drop it into your servlet container.
+1. Download [glowroot-central-0.14.0-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.14.0/glowroot-central-0.14.0-dist.war) and drop it into your servlet container. The servlet container must be at least Jakarta Servlet 5+ compliant.
 
 2. Create a directory, e.g. `path/to/glowroot-central`.
 
