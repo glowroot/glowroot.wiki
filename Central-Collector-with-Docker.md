@@ -32,3 +32,9 @@ volumes:
   cassandra_data:
     driver: local
 ```
+
+Also, please note that for docker version below 20.10.10, it may be required to define a specific `seccomp` policy as follow for `glowroot-central`:
+```
+  security_opt:
+      - seccomp:unconfined
+```
