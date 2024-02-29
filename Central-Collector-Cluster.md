@@ -84,7 +84,10 @@ jgroups.symEncryptKeyPassword=changeitagain
 
 Starting with version 0.14.1, the keystore has to be stored in format PKCS12. So to generate the key for glowroot 0.14.1+, the command is:
 
-`keytool -genseckey -alias mykey -keypass changeitagain -storepass changeit -keyalg AES -keysize 256 -keystore jgroups.keystore -storetype PKCS12`
+```
+keytool -genseckey -alias mykey -keypass changeitagain -storepass changeit -keyalg AES -keysize 256 -keystore jgroups.keystore -storetype PKCS12
+```
+
 
 If you already have a keystore in JCEKS format, you can convert it to PKCS12 using this command:
 ```
