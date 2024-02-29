@@ -80,6 +80,17 @@ jgroups.symEncryptKeyAlias=mykey
 jgroups.symEncryptKeyPassword=changeitagain
 ```
 
+### For glowroot-central version 0.14.1 and above
+
+The keystore has to be stored in format pkcs12. So to generate the key for glowroot 0.14.1+, the command is:
+
+`keytool -genseckey -alias mykey -keypass changeitagain -storepass changeit -keyalg AES -keysize 256 -keystore jgroups.keystore -storetype PKCS12`
+
+If you already have a keystore in JCEKS format, you can convert it to PKCS12 using this command:
+```
+keytool -importkeystore -srckeystore jgroups.keystore -srcstoretype JCEKS -deststoretype PKCS12 -destkeystore keystore.p12 
+```
+
 ## Load balancing for the UI
 
 Pretty much any load balancing configuration should work, as there is minimal server-side session state which is replicated via the jgroups configuration above.
