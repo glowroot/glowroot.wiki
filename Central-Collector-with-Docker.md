@@ -6,7 +6,7 @@ version: '3.7'
 services:
 
   glowroot:
-    image: glowroot/glowroot-central:0.14.0
+    image: glowroot/glowroot-central:0.14.2
     ports:
       - "8181:8181/tcp"
       - "4000:4000/tcp"
@@ -16,7 +16,7 @@ services:
       - glowroot_net
 
   cassandra:
-    image: cassandra:4.1.1
+    image: cassandra:4.1.5
     ports:
       - "7000:7000/tcp"
       - "9160:9160/tcp"
