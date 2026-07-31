@@ -1,21 +1,38 @@
 ## Notes
 
-* Upgrade the central collector before upgrading any agents.  The central collector supports agents from earlier versions.
+* Upgrade the **central collector before** any agents. Central accepts agents from earlier versions.
+* Current Central needs **Java 17+**. Agents can stay on **Java 8+**.
+* Download from [GitHub Releases](https://github.com/glowroot/glowroot/releases) (`glowroot-central-<version>-dist.zip`).
 
-## Upgrade the central collector
+## Upgrade the central collector (single node)
 
-1. Make a copy of your `glowroot-central.properties`
+1. Copy your `glowroot-central.properties` (and any custom `datastax-driver.conf` / TLS / jgroups keystore paths) to a safe place.
+2. Stop the Glowroot central collector.
+3. Unzip the new `glowroot-central-<version>-dist.zip` on top of the existing `glowroot-central` folder (replace `glowroot-central.jar`, default `glowroot-central.properties`, `LICENSE`, `NOTICE`, `lib/` as shipped).
+4. **Merge** your saved settings into the **new** `glowroot-central.properties` (new releases add properties — don’t blindly overwrite with only the old file).
+5. Re-start Central; wait until the UI responds.
+6. Upgrades may create/drop temporary Cassandra tables and leave **snapshots**. After a successful upgrade, reclaim disk with:
+   `nodetool clearsnapshot <keyspace>`
+   (default keyspace is often `glowroot`).
 
-2. Stop the Glowroot central collector
+If schema upgrade fails with Cassandra assertion/contact errors, fix `cassandra.contactPoints` / datacenter / cluster health first (Cassandra **3.11+** is a safer baseline), then retry.
 
-3. Unzip the new `glowroot-central-<version>-dist.zip` on top of your existing `glowroot-central` folder (replacing the existing glowroot-central.jar, glowroot-central.properties, LICENSE and NOTICE files)
+## Central collector cluster
 
-4. Merge your `glowroot-central.properties` into the new `glowroot-central.properties`
+Some upgrades change the Cassandra schema on first start of the new version. Also, intra-cluster libraries (e.g. Infinispan / JGroups) may require a clean cluster join.
 
-5. Re-start the Glowroot central collector
+1. Stop **all** Central nodes.
+2. Start **one** node; wait until schema upgrade finishes and the UI is up.
+3. Start the remaining nodes.
 
-6. Upgrades sometimes create and drop temporary tables which leaves behind Cassandra table snapshots (Cassandra does this for safety). After confirming successful upgrade, you may want to reclaim disk space by running `nodetool clearsnapshot <keyspace>`.
+JGroups encrypt / keystore notes: [[Central Collector Cluster]].
 
-## Central collector cluster?
+## After upgrade
 
-Some central collector upgrades perform schema changes on the Cassandra database the first time the new version is started up. Because of this, you need to stop all nodes, then start one node and let it update the schema. Once the UI is available for the first node, you can start the remaining nodes. (another reason why stopping all nodes can be necessary is when there is an update to the [infinispan](http://infinispan.org) version used for intra cluster communication)
+* Re-check Administration → Storage TTLs if you rely on retention ([[Administration-Storage]]).
+* Roll out agent upgrades only after Central is healthy.
+
+## See also
+
+* [[Central Collector Installation]]
+* [[Troubleshooting Tips]]
