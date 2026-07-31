@@ -90,9 +90,19 @@ Raise the cache only if H2 looks I/O-bound and the heap can spare the memory. To
 
 ## Central (Cassandra)
 
-On Central, Storage configures **TTL / retention** for rollup, query, profile, and trace tables (and related TWCS window sizing).
+On Central, Storage configures **TTL / retention in days** for four accordion sections (same UI pattern as embedded: one-line blurb + **?** help):
 
-- Updated expiration settings apply to data collected **from this point forward**. Existing cells keep the TTL they were written with.
+| Section | What it controls |
+| --- | --- |
+| **Response time and JVM gauge data** | Chart aggregates (1 min → 4 hour). 1-minute also covers finer gauge samples. |
+| **Query and service call data** | Queries / service-call aggregates at each rollup interval. |
+| **Profile data** | Continuous profiling aggregates. |
+| **Trace data** | Individual traces and error message data. |
+
+Also:
+
+- **Save changes** — new TTLs apply to data collected **from this point forward**. Existing cells keep the TTL they were written with.
+- **Update TWCS window sizes** — recalculates TWCS windows (~TTL/24). Can trigger heavy compaction; run intentionally after TTL changes.
 - Prefer changing TTLs in the UI rather than hand-editing Cassandra table `default_time_to_live`.
 - See also [Agent Installation (for Central Collector)](https://github.com/glowroot/glowroot/wiki/Agent-Installation-(for-Central-Collector)).
 
