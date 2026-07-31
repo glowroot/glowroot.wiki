@@ -1,8 +1,5 @@
 # Agent Installation (for Central Collector)
 
-> **Wiki draft** — paste into https://github.com/glowroot/glowroot/wiki/Agent-Installation-(for-Central-Collector)  
-> **Fixed (2026-07-31):** restore GitHub download URL; Java 8+; clarify `collector.address` / gRPC ports; trim broken HTTPS note.
-
 ## Requirements
 
 * **Java 8+** for the agent  
