@@ -1,8 +1,5 @@
 # Troubleshooting Tips
 
-> **Wiki draft** — paste into https://github.com/glowroot/glowroot/wiki/Troubleshooting-Tips  
-> **Fixed (2026-07-31):** current property names + recurring FAQ from backlog triage (local know-how).
-
 Grounded in patterns that show up repeatedly on the issue tracker. Prefer [Discussions](https://github.com/glowroot/glowroot/discussions) for Q&A; open an issue for reproducible bugs.
 
 ## Agent is not connecting to central?
