@@ -1,22 +1,24 @@
-# Cassandra Client Configuration
+Starting with Glowroot **0.14.2**, the Cassandra Java driver is configured with a Typesafe/HOCON file named `datastax-driver.conf`.
 
-Starting with glowroot 0.14.2, the cassandra client must be configured using a file named `datastax-driver.conf`.
-The absolute path of this file can be specified in the glowroot-central.properties like the example below:
+Set an absolute path in `glowroot-central.properties` if you want a custom file:
 
-```
-# default is datastax-driver.conf
+```properties
+# default is datastax-driver.conf (from the Central classpath / dist)
 cassandra.configurationFile=/etc/glowroot/datastax-driver.conf
 ```
 
-If this property can be left blank, the default `datastax-driver.conf` present in the classpath will be used.
+If the property is blank / default, Central uses the bundled `datastax-driver.conf`.
 
-The content of this file must be comply with the official datastax cassandra driver. The documentation can be found here:
+The file must follow the official DataStax / Apache Cassandra Java driver configuration reference, e.g.:
 
-https://docs.datastax.com/en/developer/java-driver/4.17/manual/core/configuration/reference/
+https://apache.github.io/cassandra-java-driver/4.19.0/manual/core/configuration/reference/
 
-Here is the default content of this file for glowroot-central:
+## Default content (current Central)
 
-```
+This matches the defaults shipped with recent glowroot-central builds (pool / throttler values may change by release — always compare with the `datastax-driver.conf` inside **your** dist):
+
+```hocon
+# https://apache.github.io/cassandra-java-driver/4.19.0/core/configuration/#configuration
 datastax-java-driver {
   advanced.protocol.version = V4
   basic.request {
@@ -28,17 +30,16 @@ datastax-java-driver {
   advanced.reconnection-policy.base-delay = 1 second
   advanced.connection {
     pool {
-      local.size = 2
+      local.size = 8
       remote.size = 1
     }
-    max-requests-per-connection = 1024
+    max-requests-per-connection = 4096
   }
   advanced.request.warn-if-set-keyspace = false
   advanced.throttler {
-    class = RateLimitingRequestThrottler
-    max-requests-per-second = 10000
-    max-queue-size = 10000
-    drain-interval = 10 milliseconds
+    class = ConcurrencyLimitingRequestThrottler
+    max-concurrent-requests = 10000
+    max-queue-size = 100000
   }
   advanced.timestamp-generator.class = ServerSideTimestampGenerator
   profiles {
@@ -50,7 +51,7 @@ datastax-java-driver {
     }
     rollup {
       basic.request.timeout = 20 seconds
-    },
+    }
     web {
       basic.request.timeout = 20 seconds
     }
@@ -58,14 +59,15 @@ datastax-java-driver {
 }
 ```
 
-Four profiles are defined:
+## Profiles
 
-* **slow**: used for schema upgrade during glowroot startup;
-* **collector**: used to insert the data coming from agents in cassandra;
-* **rollup**: used by background threads to compute various metrics and alerts;
-* **web**: used to execute queries coming from the web ui of glowroot
+| Profile | Used for |
+| --- | --- |
+| **slow** | Schema upgrade / heavy work at Central startup |
+| **collector** | Inserts from agents |
+| **rollup** | Background rollups and alerts |
+| **web** | UI / backend queries |
 
-Each of these profiles can be now customized by redefining `datastax-driver.conf`.
+Override by placing your own `datastax-driver.conf` and pointing `cassandra.configurationFile` at it. Tune timeouts and pool sizes if you see Cassandra timeouts or `RESOURCE_EXHAUSTED` under load ([[Troubleshooting Tips]]).
 
-
-
+Contact points, keyspace, SSL, Cosmos port, etc. stay in `glowroot-central.properties` — see [[Central Collector Installation]].
