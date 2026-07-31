@@ -1,4 +1,3 @@
-# Administration → Storage
 
 This page explains **Configuration → Administration → Storage** for Glowroot agents.
 
