@@ -1,5 +1,3 @@
-# Troubleshooting Tips
-
 Grounded in patterns that show up repeatedly on the issue tracker. Prefer [Discussions](https://github.com/glowroot/glowroot/discussions) for Q&A; open an issue for reproducible bugs.
 
 ## Agent is not connecting to central?
