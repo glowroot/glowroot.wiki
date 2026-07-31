@@ -1,12 +1,12 @@
-Here is a simple docker compose file to start glowroot central collector:
+Simple Docker Compose example for Glowroot central + Cassandra:
 
-```
+```yaml
 version: '3.7'
 
 services:
 
   glowroot:
-    image: glowroot/glowroot-central:0.14.2
+    image: glowroot/glowroot-central:0.14.7
     ports:
       - "8181:8181/tcp"
       - "4000:4000/tcp"
@@ -28,13 +28,19 @@ services:
 
 networks:
   glowroot_net:
+
 volumes:
   cassandra_data:
     driver: local
 ```
 
-Also, please note that for docker version below 20.10.10, it may be required to define a specific `seccomp` policy as follow for `glowroot-central`:
-```
+Check [Docker Hub glowroot/glowroot-central tags](https://hub.docker.com/r/glowroot/glowroot-central/tags) and [GitHub Releases](https://github.com/glowroot/glowroot/releases) if you want a newer tag.
+
+Also note: for Docker versions below 20.10.10, it may be required to define a specific `seccomp` policy for `glowroot-central`:
+
+```yaml
   security_opt:
-      - seccomp:unconfined
+    - seccomp:unconfined
 ```
+
+See also [[Central Collector Installation]].
