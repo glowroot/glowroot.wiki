@@ -1,5 +1,3 @@
-# Agent Installation (with Embedded Collector)
-
 ## Requirements
 
 * **Java 8+** for the agent / embedded collector
