@@ -1,4 +1,3 @@
-# Agent Installation (for Central Collector)
 
 ## Requirements
 
