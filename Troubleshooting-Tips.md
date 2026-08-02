@@ -55,6 +55,7 @@ Older docs mentioned `collector.port` and `grpc.port`. Current agents use **`col
 
 ## Still stuck?
 
+* [[Choosing Embedded vs Central]] · [[Multiple JVMs and agent.id]] · [[HTTP API and export]] · [[What Glowroot does not do]]
 * [GitHub Discussions](https://github.com/glowroot/glowroot/discussions)  
 * [GitHub Issues](https://github.com/glowroot/glowroot/issues) for reproducible product bugs  
 * Confirm you installed from [Releases](https://github.com/glowroot/glowroot/releases) (glowroot.org / third-party mirrors can lag)
