@@ -4,6 +4,7 @@
 
 Pick how you run Glowroot:
 
+* **Not sure?** → [[Choosing Embedded vs Central]]
 * **Embedded** — agent + local H2 in the same JVM → [[Agent Installation (with Embedded Collector)]]
 * **Central** — agents send data to a collector (Cassandra) → [[Agent Installation (for Central Collector)]] then [[Central Collector Installation]] (or [[Central Collector with Docker]])
 
@@ -15,14 +16,19 @@ Pick how you run Glowroot:
 ## Stuck?
 
 * [[Troubleshooting Tips]]
+* [[What Glowroot does not do]]
+* [[Multiple JVMs and agent.id]]
+* [[HTTP API and export]]
 
 ## Browse all
 
 ### Agent
 
+* [[Choosing Embedded vs Central]]
 * [[Agent Installation (with Embedded Collector)]]
 * [[Agent Installation (for Central Collector)]]
 * [[Agent Upgrade]]
+* [[Multiple JVMs and agent.id]]
 * [[Where are my application server's JVM args?]]
 * [[Batch application instrumentation]]
 
@@ -38,6 +44,8 @@ Pick how you run Glowroot:
 
 * [[Administration-Storage]]
 * [[Troubleshooting Tips]]
+* [[HTTP API and export]]
+* [[What Glowroot does not do]]
 * [[Private key and X.509 certificate chain tips]]
 
 ### Legal / third party
