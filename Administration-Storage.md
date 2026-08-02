@@ -1,5 +1,3 @@
-This page explains **Configuration → Administration → Storage**.
-
 **Embedded** (agent with local H2) and **Central** (Cassandra) share the same menu, but the controls differ. Use the sections that match how you run Glowroot.
 
 ---
@@ -52,7 +50,7 @@ Larger MB ≈ longer detail history and more disk. Trace **headers/points** stil
 
 ## Embedded: H2 cache
 
-> Available in builds that include the H2 cache Storage controls (see [PR #1209](https://github.com/glowroot/glowroot/pull/1209) until merged/released). Older releases keep the historical small default H2 cache unless overridden with the JVM property below.
+> Available in recent `main` builds and the next release that includes [PR #1209](https://github.com/glowroot/glowroot/pull/1209) (H2 cache Storage controls). Older releases keep the historical small default H2 cache unless overridden with the JVM property below.
 
 In-memory H2 **page cache** (same JVM heap as the application). This is **not** disk storage and does not replace retention or capped sizes.
 
