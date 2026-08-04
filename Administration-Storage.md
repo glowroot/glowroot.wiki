@@ -1,3 +1,5 @@
+This page explains **Configuration → Administration → Storage**.
+
 **Embedded** (agent with local H2) and **Central** (Cassandra) share the same menu, but the controls differ. Use the sections that match how you run Glowroot.
 
 ---
@@ -8,7 +10,7 @@
 | --- | --- |
 | How long to keep charts / traces (time) | **data.mv.db** (embedded) or the Central TTL sections |
 | How much **detail** history to keep on disk | **\*.capped.db** sizes (embedded only) |
-| H2 memory / I/O for the local DB | **H2 cache** (embedded; in builds that include this control) |
+| H2 memory / I/O for the local DB | **H2 cache** (embedded; **0.14.8-beta.4+** UI — see below) |
 | Shrink or wipe local H2 data | **Maintenance** (embedded) |
 
 Important distinctions:
@@ -50,7 +52,7 @@ Larger MB ≈ longer detail history and more disk. Trace **headers/points** stil
 
 ## Embedded: H2 cache
 
-> Available in recent `main` builds and the next release that includes [PR #1209](https://github.com/glowroot/glowroot/pull/1209) (H2 cache Storage controls). Older releases keep the historical small default H2 cache unless overridden with the JVM property below.
+> **Availability:** Storage UI controls for H2 cache ship in **0.14.8-beta.4+** (and current `main`). **0.14.7** stable does **not** have this UI — it keeps the historical small default H2 cache unless you set the JVM property below.
 
 In-memory H2 **page cache** (same JVM heap as the application). This is **not** disk storage and does not replace retention or capped sizes.
 
@@ -68,7 +70,7 @@ Optional JVM override (wins over the UI when set):
 -Dglowroot.internal.h2.cacheSize=<kilobytes>
 ```
 
-Clear that property to use Administration → Storage again (when the UI control exists).
+Clear that property to use Administration → Storage again (on builds that have the UI control).
 
 Raise the cache only if H2 looks I/O-bound and the heap can spare the memory. Too large steals heap from the monitored application.
 
@@ -78,7 +80,7 @@ Raise the cache only if H2 looks I/O-bound and the heap can spare the memory. To
 
 | Group | Action | Notes |
 | --- | --- | --- |
-| **Analyze** | Analyze H2 disk space | Scans `data.mv.db` for live vs reclaimable bytes (reclaim chart in newer UI). Capture may be impacted; large files can take several minutes. |
+| **Analyze** | Analyze H2 disk space | Scans `data.mv.db` for live vs reclaimable bytes (live/reclaimable chart in **0.14.8-beta.4+**). Capture may be impacted; large files can take several minutes. |
 | **Analyze** | Analyze trace counts | Counts stored traces by type (same impact/duration caveats). |
 | **Reclaim space** | Compact H2 data | Runs H2 `shutdown compact` to shrink `data.mv.db`. No new capture while it runs. |
 | **Reclaim space** | Defrag H2 data | Today runs the **same** `shutdown compact` as Compact (same effect). |
@@ -110,10 +112,10 @@ Also:
 
 1. **Disk growing on embedded?** Check retention days + capped MB first; avoid capturing huge full query text / attributes; then Analyze → Compact if reclaimable space is high. Capped files do **not** replace H2 retention.
 2. **Charts empty further back than you expect?** Aggregate days may be shorter than you think, or capped detail may have been overwritten.
-3. **UI “Effective” H2 cache smaller than you set?** Clamping (16–256 MB and ≤5% of `-Xmx`) is intentional when that control exists.
+3. **UI “Effective” H2 cache smaller than you set?** On **0.14.8-beta.4+**, clamping (16–256 MB and ≤5% of `-Xmx`) is intentional.
 4. **Central TTL “didn’t change” in `DESCRIBE TABLE`?** Glowroot uses **per-insert** Cassandra TTL, not table `default_time_to_live`. Raising days is **not retroactive**. Prefer the Storage UI over hand `ALTER`.
 5. **H2 “Locked by another process”?** One embedded JVM per data directory — see agent install multi-dir notes.
-6. **Presets:** some builds add **Configuration → Deployment profile** (Dev/Prod) for leaner embedded defaults — see [PR #1188](https://github.com/glowroot/glowroot/pull/1188) until merged/released.
+6. **Presets (not released yet):** open PR [#1188](https://github.com/glowroot/glowroot/pull/1188) may add **Configuration → Deployment profile** (Dev/Prod) for leaner embedded defaults — ignore until merged/released.
 
 ### Central ops extras
 
