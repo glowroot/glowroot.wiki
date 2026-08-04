@@ -1,8 +1,6 @@
-
 ## Requirements
 
-* **Java 8+** for the agent  
-* Java 7+ was historically required only for HTTPS agent↔central; current agents target Java 8+, so use Java 8+ for all central-agent setups.
+* **Java 8+** for the agent (all setups, including HTTPS agent↔central)
 
 Central collector itself requires **Java 17+** (see [Central Collector Installation](https://github.com/glowroot/glowroot/wiki/Central-Collector-Installation)).
 
