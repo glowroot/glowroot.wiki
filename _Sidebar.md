@@ -16,6 +16,7 @@
 * [[Instrumentation]]
 * [[Batch application instrumentation]]
 * [[Administration-Storage]]
+* [[Administration-Web]]
 
 ## Central
 
@@ -26,9 +27,23 @@
 * [[Central Collector Cluster]]
 * [[Cassandra Client Configuration]]
 * [[Multiple JVMs and agent.id]]
+* [[Agents and rollups]]
 * [[Plugins]]
 * [[Instrumentation]]
+* [[Synthetic monitors]]
 * [[Administration-Storage]]
+
+## UI / configuration
+
+* [[Transaction tabs]]
+* [[Transaction configuration]]
+* [[Alerts and incidents]]
+* [[Gauges and JMX]]
+* [[Errors tab]]
+* [[UI Defaults]]
+* [[Advanced and config.json]]
+* [[Ad-hoc reports]]
+* [[Users and Roles]]
 
 ## Ops / security
 
