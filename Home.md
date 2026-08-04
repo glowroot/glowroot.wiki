@@ -17,6 +17,7 @@ Pick how you run Glowroot:
 
 * [[Troubleshooting Tips]]
 * [[What Glowroot does not do]]
+* [[Plugin coverage gaps]]
 * [[Multiple JVMs and agent.id]]
 * [[HTTP API and export]]
 * [[Transaction tabs]]
@@ -27,6 +28,7 @@ Pick how you run Glowroot:
 * [[For contributors]] — modules + where to start
 * [[Agent data path]] — weave → collector → store
 * [[Embedded vs Central in code]] — which tree for which bug
+* [[Plugin and Pointcut basics]] — plugin JAR + `@Pointcut`
 
 ## Browse all
 
@@ -40,6 +42,7 @@ Pick how you run Glowroot:
 * [[Where are my application server's JVM args?]]
 * [[Plugins]]
 * [[Instrumentation]]
+* [[Plugin coverage gaps]]
 * [[Batch application instrumentation]]
 
 ### UI / configuration
@@ -73,6 +76,7 @@ Pick how you run Glowroot:
 * [[Troubleshooting Tips]]
 * [[HTTP API and export]]
 * [[What Glowroot does not do]]
+* [[Plugin coverage gaps]]
 * [[Private key and X.509 certificate chain tips]]
 
 ### Legal / third party
