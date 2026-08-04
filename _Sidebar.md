@@ -4,6 +4,7 @@
 * [[Choosing Embedded vs Central]]
 * [[Troubleshooting Tips]]
 * [[What Glowroot does not do]]
+* [[Plugin coverage gaps]]
 * [Releases](https://github.com/glowroot/glowroot/releases)
 
 ## Embedded
@@ -14,6 +15,7 @@
 * [[Where are my application server's JVM args?]]
 * [[Plugins]]
 * [[Instrumentation]]
+* [[Plugin coverage gaps]]
 * [[Batch application instrumentation]]
 * [[Administration-Storage]]
 * [[Administration-Web]]
@@ -30,6 +32,7 @@
 * [[Agents and rollups]]
 * [[Plugins]]
 * [[Instrumentation]]
+* [[Plugin coverage gaps]]
 * [[Synthetic monitors]]
 * [[Administration-Storage]]
 
@@ -48,6 +51,8 @@
 ## Ops / security
 
 * [[HTTP API and export]]
+* [[What Glowroot does not do]]
+* [[Plugin coverage gaps]]
 * [[Private key and X.509 certificate chain tips]]
 * [[Third Party Software]]
 
@@ -56,3 +61,4 @@
 * [[For contributors]]
 * [[Agent data path]]
 * [[Embedded vs Central in code]]
+* [[Plugin and Pointcut basics]]
