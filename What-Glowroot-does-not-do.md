@@ -4,8 +4,9 @@ Short list of **common expectations that are not product features** (today). Pre
 
 * **No URL → transaction-name regex.** Servlet naming uses `requestURI` (etc.). Workarounds: [[Batch application instrumentation]] / custom Instrumentation, or the `Glowroot-Transaction-Name` request header where the servlet/HTTP plugins honor it.
 * **No trace sampling percentage.** Aggregates already cover all traffic; lower the **slow threshold** if you want more stored traces.
-* **Queries tab ≠ custom Instrumentation.** Queries come from JDBC (and similar) weaving of `java.sql.*`. Vert.x / reactive SQL clients often bypass that → empty Queries even if you added pointcuts.
-* **Service Calls ≠ local `@Service` beans.** Outbound HTTP-ish plugins only.
+* **Queries tab ≠ custom Instrumentation.** Queries come from JDBC (and similar) weaving of `java.sql.*`. Vert.x / reactive SQL clients often bypass that → empty Queries even if you added pointcuts. Detail: [[Plugin coverage gaps]].
+* **Service Calls ≠ local `@Service` beans.** Outbound HTTP-ish plugins only — and not every client API (e.g. JDK `HttpClient`). Detail: [[Plugin coverage gaps]].
+* **Gauges without Web** on non-Servlet stacks (Vert.x / custom Netty, …) — agent alive; HTTP transaction naming needs a weave or [[Instrumentation]]. Detail: [[Plugin coverage gaps]].
 * **Errors tab ≠ `catalina.out` / full server log.** Errors are tied to **traced transactions**, not a second copy of every container log line.
 * **No filter “exclude this logger name”** from traces while keeping the Logger plugin — it weaves broadly; disable the plugin or keep audit logs outside woven loggers.
 
@@ -32,6 +33,8 @@ Short list of **common expectations that are not product features** (today). Pre
 
 ## See also
 
+* [[Plugin coverage gaps]] — empty Queries / Service Calls / WebFlux / async HTTP
+* [[Plugins]] · [[Instrumentation]]
 * [[Choosing Embedded vs Central]]
 * [[HTTP API and export]]
 * [[Troubleshooting Tips]]
