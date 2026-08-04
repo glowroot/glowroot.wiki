@@ -19,6 +19,8 @@ Pick how you run Glowroot:
 * [[What Glowroot does not do]]
 * [[Multiple JVMs and agent.id]]
 * [[HTTP API and export]]
+* [[Transaction tabs]]
+* [[Errors tab]]
 
 ## For contributors
 
@@ -40,6 +42,19 @@ Pick how you run Glowroot:
 * [[Instrumentation]]
 * [[Batch application instrumentation]]
 
+### UI / configuration
+
+* [[Transaction tabs]]
+* [[Transaction configuration]]
+* [[Alerts and incidents]]
+* [[Agents and rollups]]
+* [[Gauges and JMX]]
+* [[Errors tab]]
+* [[UI Defaults]]
+* [[Advanced and config.json]]
+* [[Synthetic monitors]]
+* [[Ad-hoc reports]]
+
 ### Central collector
 
 * [[Central Collector Installation]]
@@ -47,10 +62,14 @@ Pick how you run Glowroot:
 * [[Central Collector Upgrade]]
 * [[Central Collector Cluster]]
 * [[Cassandra Client Configuration]]
+* [[Agents and rollups]]
+* [[Synthetic monitors]]
 
 ### Administration / ops
 
 * [[Administration-Storage]]
+* [[Administration-Web]]
+* [[Users and Roles]]
 * [[Troubleshooting Tips]]
 * [[HTTP API and export]]
 * [[What Glowroot does not do]]
