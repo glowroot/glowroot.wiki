@@ -40,7 +40,7 @@ Too many **top-level** transactions (e.g. one per tiny loop item) increases stor
 
 ## Common mistakes
 
-* Custom Instrumentation **≠** **Queries** tab — Queries come from **Jdbc** (and similar) weaves ([[What Glowroot does not do]]).
+* Custom Instrumentation **≠** **Queries** tab — Queries come from **Jdbc** (and similar) weaves ([[What Glowroot does not do]] · [[Plugin coverage gaps]]).
 * Timers **outside** a transaction do not show useful breakdown bands — start or join a transaction first.
 * Alerting on a transaction name that does not match what the rule actually sets.
 * Expecting Instrumentation to replace disabling a noisy plugin — turn the plugin down/off, or narrow its properties, instead of stacking conflicting pointcuts.
@@ -48,6 +48,8 @@ Too many **top-level** transactions (e.g. one per tiny loop item) increases stor
 ## See also
 
 * [[Plugins]]
+* [[Plugin coverage gaps]]
 * [[Batch application instrumentation]]
 * [[What Glowroot does not do]]
+* [[Plugin and Pointcut basics]] — shipped plugin JARs (not UI rules)
 * [[Choosing Embedded vs Central]]
