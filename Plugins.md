@@ -66,14 +66,17 @@ Ids match `glowroot.plugin.json`. Your build may omit a plugin jar; the UI lists
 
 ## Common mistakes
 
-* Expecting the **Queries** tab from custom Instrumentation alone — needs **Jdbc** (or similar SQL weaves), not a random pointcut.
+* Expecting the **Queries** tab from custom Instrumentation alone — needs **Jdbc** (or similar SQL weaves), not a random pointcut — [[Plugin coverage gaps]].
 * Using **Logger** as a full application log viewer — it annotates **traced** work; it is not a second copy of every container log line.
 * Mixing **Servlet** vs **Jakarta Servlet** — pick the plugin that matches your stack (`javax.*` vs `jakarta.*`).
 * Disabling **Executor** to “reduce noise” and then wondering why async traces look empty.
+* Assuming **every** HTTP client appears under Service Calls — see [[Plugin coverage gaps]] (JDK `HttpClient`, some async overloads).
 
 ## See also
 
 * [[Instrumentation]] — custom UI pointcuts
+* [[Plugin coverage gaps]] — empty tabs / unwoven stacks
 * [[Batch application instrumentation]] — jobs / workers
 * [[What Glowroot does not do]]
-* [[For contributors]] — code map (plugin authoring deep-dive still Later)
+* [[Plugin and Pointcut basics]] — writing / changing plugin code
+* [[For contributors]]
