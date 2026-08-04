@@ -36,6 +36,8 @@ Pick how you run Glowroot:
 * [[Agent Upgrade]]
 * [[Multiple JVMs and agent.id]]
 * [[Where are my application server's JVM args?]]
+* [[Plugins]]
+* [[Instrumentation]]
 * [[Batch application instrumentation]]
 
 ### Central collector
