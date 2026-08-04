@@ -20,6 +20,12 @@ Pick how you run Glowroot:
 * [[Multiple JVMs and agent.id]]
 * [[HTTP API and export]]
 
+## For contributors
+
+* [[For contributors]] — modules + where to start
+* [[Agent data path]] — weave → collector → store
+* [[Embedded vs Central in code]] — which tree for which bug
+
 ## Browse all
 
 ### Agent
