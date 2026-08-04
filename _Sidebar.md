@@ -12,6 +12,8 @@
 * [[Agent Upgrade]]
 * [[Multiple JVMs and agent.id]]
 * [[Where are my application server's JVM args?]]
+* [[Plugins]]
+* [[Instrumentation]]
 * [[Batch application instrumentation]]
 * [[Administration-Storage]]
 
@@ -24,6 +26,8 @@
 * [[Central Collector Cluster]]
 * [[Cassandra Client Configuration]]
 * [[Multiple JVMs and agent.id]]
+* [[Plugins]]
+* [[Instrumentation]]
 * [[Administration-Storage]]
 
 ## Ops / security
