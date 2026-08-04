@@ -23,10 +23,10 @@ Build, Immutables/Eclipse APT, UI sandbox, Grunt, and the integration-test harne
 
 * [[Agent data path]] — weave → capture → collector → store → UI
 * [[Embedded vs Central in code]] — which tree to open for which bug
+* [[Plugin and Pointcut basics]] — plugin JAR layout, `glowroot.plugin.json`, `@Pointcut`
 
 ## Later (titles only)
 
-* Plugin / Pointcut basics
 * UI & backend API
 * Shading & Java compatibility
 
