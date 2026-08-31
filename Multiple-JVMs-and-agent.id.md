@@ -49,4 +49,5 @@ collector.address=http://glowroot-central:8181
 * [[Choosing Embedded vs Central]]
 * [[Agent Installation (with Embedded Collector)]]
 * [[Agent Installation (for Central Collector)]]
+* [[Kubernetes]]
 * [[Troubleshooting Tips]]
