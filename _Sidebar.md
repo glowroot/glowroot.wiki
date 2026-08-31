@@ -28,6 +28,7 @@
 * [[Central Collector Upgrade]]
 * [[Central Collector Cluster]]
 * [[Cassandra Client Configuration]]
+* [[Kubernetes]]
 * [[Multiple JVMs and agent.id]]
 * [[Agents and rollups]]
 * [[Plugins]]
@@ -50,6 +51,7 @@
 
 ## Ops / security
 
+* [[Kubernetes]]
 * [[HTTP API and export]]
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
