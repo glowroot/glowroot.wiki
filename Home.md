@@ -7,6 +7,7 @@ Pick how you run Glowroot:
 * **Not sure?** → [[Choosing Embedded vs Central]]
 * **Embedded** — agent + local H2 in the same JVM → [[Agent Installation (with Embedded Collector)]]
 * **Central** — agents send data to a collector (Cassandra) → [[Agent Installation (for Central Collector)]] then [[Central Collector Installation]] (or [[Central Collector with Docker]])
+* **Kubernetes** → [[Kubernetes]] (Central + agent patterns; no official Helm chart yet)
 
 ## Download
 
@@ -19,6 +20,7 @@ Pick how you run Glowroot:
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
 * [[Multiple JVMs and agent.id]]
+* [[Kubernetes]]
 * [[HTTP API and export]]
 * [[Transaction tabs]]
 * [[Errors tab]]
@@ -65,6 +67,7 @@ Pick how you run Glowroot:
 * [[Central Collector Upgrade]]
 * [[Central Collector Cluster]]
 * [[Cassandra Client Configuration]]
+* [[Kubernetes]]
 * [[Agents and rollups]]
 * [[Synthetic monitors]]
 
@@ -74,6 +77,7 @@ Pick how you run Glowroot:
 * [[Administration-Web]]
 * [[Users and Roles]]
 * [[Troubleshooting Tips]]
+* [[Kubernetes]]
 * [[HTTP API and export]]
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
