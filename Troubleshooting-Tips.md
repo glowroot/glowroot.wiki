@@ -8,7 +8,7 @@ Grounded in patterns that show up repeatedly on the issue tracker. Prefer [Discu
 * `collector.address` must be host (+ optional scheme) **without a URL path** (no `/collector`).
 * Hostnames with underscores are invalid for URI/gRPC — use a valid DNS name or IP.
 * There is **no** agent setting for HTTP proxy to Central; the path must be reachable at the TCP/gRPC layer (network proxy / mesh / firewall).
-* In Kubernetes / Helm: use the Central **Service DNS** + gRPC port from the **app pod**, not `localhost`, and allow NetworkPolicy to that port.
+* In Kubernetes / Helm: use the Central **Service DNS** + gRPC port from the **app pod**, not `localhost`, and allow NetworkPolicy to that port — see [[Kubernetes]].
 * Firewall: agent host → central gRPC port.
 * Glowroot folder must be writable by the JVM user (config/logs).
 * Check agent and central logs after restart.
