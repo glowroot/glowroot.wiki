@@ -36,5 +36,6 @@ Start: [[Central Collector Installation]] (or [[Central Collector with Docker]])
 ## See also
 
 * [[Multiple JVMs and agent.id]]
+* [[Kubernetes]]
 * [[Troubleshooting Tips]]
 * [[Administration-Storage]]
