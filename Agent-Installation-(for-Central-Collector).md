@@ -33,7 +33,7 @@ Central collector itself requires **Java 17+** (see [Central Collector Installat
    * Pointing at the **UI** (`:4000`) instead of gRPC (`:8181`) — agents will not connect correctly.
    * Adding a URL **path** (e.g. `/collector`) — not supported.
    * Underscores in the hostname — invalid for URI/gRPC; use DNS or IP.
-   * In Kubernetes: `collector.address` must be the Central Service from the **app** pod (not `localhost` inside the app container).
+   * In Kubernetes: `collector.address` must be the Central Service from the **app** pod (not `localhost` inside the app container) — see [[Kubernetes]].
 
 5. If you want to minimize disk space (e.g. for a container image), you can delete `lib/glowroot-embedded-collector.jar`. You can also delete the `lib/glowroot-central-collector-https-<osname>.jar` files that are not applicable to your OS (if you are not connecting over HTTPS you don't need any of them).
 
