@@ -16,6 +16,7 @@ There is **no** upgrade path from versions prior to **0.9.1**.
 
 ## See also
 
+* [[What's new]]
 * [[Agent Installation (with Embedded Collector)]]
 * [[Agent Installation (for Central Collector)]]
 * [[Troubleshooting Tips]]
