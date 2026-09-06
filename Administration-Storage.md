@@ -58,8 +58,8 @@ In-memory H2 **page cache** (same JVM heap as the application). This is **not** 
 
 | Mode | Behavior |
 | --- | --- |
+| **Fixed MB** (default) | **32 MB** on new installs (before clamping). |
 | **Auto** | Targets **128 MB**. |
-| **Fixed MB** | Your target in megabytes (before clamping). |
 | **% of -Xmx** | Your target as a percent of max heap (before clamping). |
 
 **Clamp (always applied when the UI control is present):** effective size is between **16** and **256** MB, and at most **5% of `-Xmx`**.
