@@ -1,6 +1,6 @@
-Glowroot has **no official Helm chart** today. Community charts exist; treat them as third-party. This page is the supported ops pattern for Kubernetes.
-
 Prefer **Central** for multi-pod fleets. Embedded H2 is a poor fit when pods scale or restart often.
+
+Ops patterns below apply whether you use the official chart, a community chart, or raw manifests.
 
 ## Layout
 
@@ -35,6 +35,10 @@ Prefer **Central** for multi-pod fleets. Embedded H2 is a poor fit when pods sca
 * There is **no** agent setting for an HTTP proxy to Central; reachability is TCP/gRPC.
 * Do not put a URL path on `collector.address` (no `/collector`).
 
+## Probes (Central UI port)
+
+On **0.14.8+**, use **`/readiness`** (or `/ready`) for storage readiness and **`/liveness`** / **`/healthz`** for process liveness. Do **not** assume **`/health`** still checks Cassandra — it is liveness. See [[Health endpoints]].
+
 ## Capacity (Central + Cassandra)
 
 Many agents on undersized Central/Cassandra look like “K8s is slow”. Size for agent count and write volume; prefer local/fast disk for Cassandra, not tiny remote volumes. See [[Central Collector Cluster]] and [[Troubleshooting Tips]].
@@ -43,8 +47,9 @@ Avoid reusing the same `agent.id` across replacements that still overlap — zom
 
 ## Helm / community charts
 
-* No first-party chart in this repo yet (tracked separately).
-* If you use a community chart: still apply the rules above (`collector.address`, ports, unique `agent.id`, NetworkPolicy). Same-namespace does **not** make `localhost` correct inside the app container.
+* Official chart (Central only, external Cassandra): [`helm/glowroot-central`](https://github.com/glowroot/glowroot/tree/main/helm/glowroot-central) in this repo.
+* Community chart (admin values + Bitnami Cassandra, historically a patched image): [novumrgi/helm](https://github.com/novumrgi/helm/tree/master/charts/glowroot).
+* With any chart: still apply the rules above (`collector.address`, ports, unique `agent.id`, NetworkPolicy). Same-namespace does **not** make `localhost` correct inside the app container.
 
 ## See also
 
@@ -53,4 +58,5 @@ Avoid reusing the same `agent.id` across replacements that still overlap — zom
 * [[Central Collector with Docker]]
 * [[Multiple JVMs and agent.id]]
 * [[Troubleshooting Tips]]
+* [[Health endpoints]]
 * [[Agents and rollups]]
