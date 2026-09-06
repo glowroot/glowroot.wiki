@@ -30,11 +30,12 @@ JGroups encrypt / keystore notes: [[Central Collector Cluster]].
 ## After upgrade
 
 * Re-check Administration → Storage TTLs if you rely on retention ([[Administration-Storage]]).
-* **0.14.8+:** if probes use `GET /health` for Cassandra readiness, switch to `/readiness` or `/ready` (`/health` is liveness only). See [[docs/health-endpoints.md]] in the repo / release notes.
+* **0.14.8+:** if probes use `GET /health` for Cassandra readiness, switch to `/readiness` or `/ready` (`/health` is liveness only). See [[Health endpoints]].
 * Roll out agent upgrades only after Central is healthy.
 
 ## See also
 
 * [[What's new]]
+* [[Health endpoints]]
 * [[Central Collector Installation]]
 * [[Troubleshooting Tips]]
