@@ -12,6 +12,7 @@ Pick how you run Glowroot:
 ## Download
 
 * [GitHub Releases](https://github.com/glowroot/glowroot/releases) — prefer **latest stable** for production (`glowroot-*-dist.zip` / `glowroot-central-*-dist.zip`).
+* [[What's new]] — operator highlights since **0.14.0** (stables + betas); Releases stay the full changelog.
 * If a wiki download link ever looks wrong, **ignore it** and use Releases.
 
 ## Stuck?
@@ -73,6 +74,7 @@ Pick how you run Glowroot:
 
 ### Administration / ops
 
+* [[What's new]]
 * [[Administration-Storage]]
 * [[Administration-Web]]
 * [[Users and Roles]]
