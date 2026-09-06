@@ -18,7 +18,7 @@ Upgrade steps: [[Agent Upgrade]] · [[Central Collector Upgrade]].
 | **→ 0.14.5** | Broader **JDK 25** / modern logging stack (slf4j 2.x, Logback 1.5 fix). gRPC bump. Admin config export fix. |
 | **→ 0.14.6** | Configurable Jackson max nesting; JDK proxy identification; Platform MBeanServer wait; pool/retry hardening. |
 | **→ 0.14.7** | **Must-have if on Java 8 agent after 0.14.5:** H2 **2.2.224** (#1172). Docker entrypoint `sed` separator fix (#1171). |
-| **→ 0.14.8-beta.x** | Central Docker → JDK 25; ASM/JDK 26 weaving; Spring/JAX-RS/UI fixes; **H2 cache + reclaim chart** in Storage UI (beta.4+). |
+| **→ 0.14.8-beta.x** | Central Docker → JDK 25; ASM/JDK 26 weaving; Spring/JAX-RS/UI fixes; **H2 cache + reclaim chart** in Storage UI (beta.4+). **`GET /health` becomes liveness** — use `/readiness` for Cassandra/H2 probes ([[Health endpoints]]). |
 
 Some beta tags exist only on Releases with a compare link and little/no prose — still listed below so the line is complete.
 
@@ -60,6 +60,8 @@ Operator-visible highlights:
 
 * Central Docker: JDK **21.0.11**.
 * ConcurrencyLimitingRequestThrottler instead of RateLimit.
+
+**Probe note for the whole 0.14.8 line:** treat **`/health` as liveness**; use **`/readiness`** (or `/ready`) for storage. Details: [[Health endpoints]].
 
 ---
 
@@ -247,6 +249,7 @@ When a new stable or beta ships: add a section here **and** keep the release bod
 * [[Agent Upgrade]]
 * [[Central Collector Upgrade]]
 * [[Administration-Storage]]
+* [[Health endpoints]]
 * [[Cassandra Client Configuration]]
 * [[Central Collector Cluster]]
 * [[Troubleshooting Tips]]
