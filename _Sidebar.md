@@ -2,6 +2,7 @@
 
 * [[Home]]
 * [[Choosing Embedded vs Central]]
+* [[What's new]]
 * [[Troubleshooting Tips]]
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
