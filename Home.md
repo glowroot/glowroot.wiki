@@ -77,6 +77,7 @@ Pick how you run Glowroot:
 * [[What's new]]
 * [[Administration-Storage]]
 * [[Administration-Web]]
+* [[Health endpoints]]
 * [[Users and Roles]]
 * [[Troubleshooting Tips]]
 * [[Kubernetes]]
