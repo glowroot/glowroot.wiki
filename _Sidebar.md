@@ -3,6 +3,7 @@
 * [[Home]]
 * [[Choosing Embedded vs Central]]
 * [[What's new]]
+* [[Health endpoints]]
 * [[Troubleshooting Tips]]
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
@@ -53,6 +54,7 @@
 ## Ops / security
 
 * [[Kubernetes]]
+* [[Health endpoints]]
 * [[HTTP API and export]]
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
