@@ -20,6 +20,8 @@ Pick how you run Glowroot:
 * [[Troubleshooting Tips]]
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
+* [[How to read a Trace]] — Breakdown, Entries, Queries, Service Calls, Profile
+* [[Re-engineering a slow call]] — step-by-step playbook for one slow request
 * [[Multiple JVMs and agent.id]]
 * [[Kubernetes]]
 * [[HTTP API and export]]
@@ -50,6 +52,8 @@ Pick how you run Glowroot:
 
 ### UI / configuration
 
+* [[How to read a Trace]]
+* [[Re-engineering a slow call]]
 * [[Transaction tabs]]
 * [[Transaction configuration]]
 * [[Alerts and incidents]]
