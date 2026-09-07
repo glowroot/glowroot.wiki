@@ -7,6 +7,8 @@
 * [[Troubleshooting Tips]]
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
+* [[How to read a Trace]]
+* [[Re-engineering a slow call]]
 * [Releases](https://github.com/glowroot/glowroot/releases)
 
 ## Embedded
@@ -41,6 +43,8 @@
 
 ## UI / configuration
 
+* [[How to read a Trace]]
+* [[Re-engineering a slow call]]
 * [[Transaction tabs]]
 * [[Transaction configuration]]
 * [[Alerts and incidents]]
