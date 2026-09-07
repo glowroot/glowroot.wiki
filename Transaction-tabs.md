@@ -1,5 +1,7 @@
 When you open a transaction type in the UI, the detail view is split into tabs. Most tabs show **aggregates** over all traffic for that transaction; only **Traces** is limited to slow requests (see [[Transaction configuration]]).
 
+To interpret **one** stored request (Breakdown, Entries, Queries, Service Calls, Profile), read [[How to read a Trace]]. For a fix workflow, see [[Re-engineering a slow call]].
+
 ## Average
 
 Response-time averages and breakdown timers for the selected time range. Useful for spotting which sub-timers dominate typical latency.
@@ -22,7 +24,23 @@ JDBC/database activity captured by Glowroot's JDBC weaves ([[Plugins]]). Custom 
 
 ## Service Calls
 
-Outbound HTTP-ish calls instrumented by Glowroot [[Plugins]] (e.g. Apache HttpClient, OkHttp, RestTemplate). This is **not** an inventory of local `@Service` or in-process Spring beans — only external/service-boundary calls the plugins recognize.
+Outbound HTTP-ish calls instrumented by Glowroot [[Plugins]] (e.g. Apache HttpClient, OkHttp, RestTemplate). This is **not** an inventory of local `@Service` or in-process Spring beans — only external/service-boundary calls the plugins recognize ([[What Glowroot does not do]] · issue `#746`).
+
+### Reading Service Calls on one Trace vs aggregates
+
+* **Transaction-level Service Calls** (this page’s aggregate view) summarize outbound activity across the selected time range — good for trends.
+* **Inside a single Trace** ([[How to read a Trace]]), Service Calls answer: *for this request*, **how many** outbound calls, **to where**, and whether the same destination repeats (fan-out / HTTP N+1).
+
+When re-engineering a call, prefer the **per-Trace** view for evidence, then confirm the fix with aggregates / percentiles.
+
+### Empty Service Calls — quick triage
+
+| Situation | Likely meaning |
+| --- | --- |
+| Local `@Service` / in-process beans only | Expected — not Service Calls |
+| Outbound HTTP with uncovered client (e.g. JDK `HttpClient`) | [[Plugin coverage gaps]] — Instrumentation on your wrapper or switch client |
+| Async overload with callback-only attachment | May lack a Service Call entry — see coverage gaps / `#968` |
+| Plugin disabled | Enable the HTTP client plugin under [[Plugins]] |
 
 ## Profile
 
@@ -34,7 +52,10 @@ CPU stack samples collected during traced (slow) requests. Use this when breakdo
 
 ## See also
 
+- [[How to read a Trace]] — anatomy of one Trace
+- [[Re-engineering a slow call]] — playbook
 - [[Transaction configuration]] — slow threshold, profiling, thread stats
 - [[Plugins]] — what Service Calls and JDBC capture
 - [[Instrumentation]] — custom timers vs Queries tab
+- [[Plugin coverage gaps]]
 - [[What Glowroot does not do]] — scope limits (no full code coverage, no arbitrary log tailing)
