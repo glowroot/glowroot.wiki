@@ -22,6 +22,8 @@ Pick how you run Glowroot:
 * [[Plugin coverage gaps]]
 * [[How to read a Trace]] — Breakdown, Entries, Queries, Service Calls, Profile
 * [[Re-engineering a slow call]] — step-by-step playbook for one slow request
+* [[Embedded H2 upgrade]] — H2 1.x → 2.x (≤0.14.4 → ≥0.14.5)
+* [[Health endpoints]] — `/health` vs `/readiness` (0.14.8+)
 * [[Multiple JVMs and agent.id]]
 * [[Kubernetes]]
 * [[HTTP API and export]]
@@ -80,6 +82,7 @@ Pick how you run Glowroot:
 
 * [[What's new]]
 * [[Administration-Storage]]
+* [[Embedded H2 upgrade]]
 * [[Administration-Web]]
 * [[Health endpoints]]
 * [[Users and Roles]]
