@@ -24,6 +24,16 @@ Older docs mentioned `collector.port` and `grpc.port`. Current agents use **`col
 * `-javaagent:…/glowroot.jar` must appear **before** `-jar` for executable jars.
 * On Windows services (Procrun): truncated Java args / odd PATH with multiple JDKs often break startup — simplify PATH and the service’s Java options.
 
+## JBoss / WildFly: `GeneratedMethodMeta*` / `NoClassDefFoundError`
+
+JBoss Modules isolation: woven app classes get a `MetaHolder` in the deployment `ModuleClassLoader`, but `GeneratedMethodMeta*` / related weaving types live in the agent/bootstrap loader. Mark Glowroot as a system package:
+
+```text
+-Djboss.modules.system.pkgs=org.glowroot
+```
+
+If the property is already set (e.g. for Byteman), **append** `org.glowroot` to the comma-separated list. Keep using only `-javaagent:/path/to/glowroot.jar`. Do **not** ship `glowroot.jar` inside the EAR once `system.pkgs` is set. See [#1112](https://github.com/glowroot/glowroot/issues/1112) and [[Where are my application server's JVM args?]].
+
 ## Embedded UI not reachable?
 
 * Default bind is often **localhost-only** (`127.0.0.1`). Change bind under Configuration → Web (or `admin.json`) for remote access — see [Agent Installation (Embedded)](https://github.com/glowroot/glowroot/wiki/Agent-Installation-(with-Embedded-Collector)).
@@ -35,6 +45,7 @@ Older docs mentioned `collector.port` and `grpc.port`. Current agents use **`col
 
 * **Growth:** Administration → Storage retention (**days**) and full query text size matter. `*.capped.db` sizes are **separate** from `data.mv.db` growth — see [Administration → Storage](https://github.com/glowroot/glowroot/wiki/Administration-Storage).
 * **Locked by another process:** embedded H2 is exclusive — one JVM per `data.dir`, or use `multi.dir` / unique `agent.id`, or Central.
+* **H2 1.x → 2.x** (Glowroot ≤0.14.4 → ≥0.14.5): no in-place engine migrate — [[Embedded H2 upgrade]].
 * **Hard kill / recover OOM:** stop the JVM; if H2 won’t recover, deleting the data directory loses history (no auto-heal).
 * **No official CLI** to wipe H2 while the JVM is running — stop first, then remove data files if you accept data loss.
 * Offline viewer: `java -Dglowroot.data.dir=… -jar glowroot.jar` against the same data directory.
