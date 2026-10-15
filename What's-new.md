@@ -1,7 +1,7 @@
 Narrative of **what operators should notice** when upgrading through the 0.14.x line. Each section links the matching GitHub release (full notes + `*-dist.zip`) and, where present, the auto **Full Changelog** compare.
 
 **Production today:** prefer latest **stable** — **[0.14.7](https://github.com/glowroot/glowroot/releases/tag/v0.14.7)** (2026-05-11).  
-**Pre-release tip:** **[0.14.8-beta.4](https://github.com/glowroot/glowroot/releases/tag/v0.14.8-beta.4)** (2026-08-02) — try in non-prod; see [[Administration-Storage]] for H2 cache UI.
+**Pre-release tip:** **[0.14.8-beta.5](https://github.com/glowroot/glowroot/releases/tag/v0.14.8-beta.5)** (2026-09-08) — try in non-prod; see [[Administration-Storage]] (H2 cache) and [[Health endpoints]].
 
 Upgrade steps: [[Agent Upgrade]] · [[Central Collector Upgrade]].
 
@@ -18,13 +18,29 @@ Upgrade steps: [[Agent Upgrade]] · [[Central Collector Upgrade]].
 | **→ 0.14.5** | Broader **JDK 25** / modern logging stack (slf4j 2.x, Logback 1.5 fix). gRPC bump. Admin config export fix. |
 | **→ 0.14.6** | Configurable Jackson max nesting; JDK proxy identification; Platform MBeanServer wait; pool/retry hardening. |
 | **→ 0.14.7** | **Must-have if on Java 8 agent after 0.14.5:** H2 **2.2.224** (#1172). Docker entrypoint `sed` separator fix (#1171). |
-| **→ 0.14.8-beta.x** | Central Docker → JDK 25; ASM/JDK 26 weaving; Spring/JAX-RS/UI fixes; **H2 cache + reclaim chart** in Storage UI (beta.4+). **`GET /health` becomes liveness** — use `/readiness` for Cassandra/H2 probes ([[Health endpoints]]). |
+| **→ 0.14.8-beta.x** | Central Docker → JDK 25; ASM/JDK 26 weaving; Spring/JAX-RS/UI fixes; **H2 cache + reclaim chart** in Storage UI (beta.4+); **default H2 cache Fixed 32 MB** (beta.5+). **`GET /health` becomes liveness** — use `/readiness` for Cassandra/H2 probes ([[Health endpoints]]). |
 
 Some beta tags exist only on Releases with a compare link and little/no prose — still listed below so the line is complete.
 
 ---
 
 ## 0.14.8 line (pre-release)
+
+### [0.14.8-beta.5](https://github.com/glowroot/glowroot/releases/tag/v0.14.8-beta.5) — 2026-09-08
+
+[Full Changelog](https://github.com/glowroot/glowroot/compare/v0.14.8-beta.4...v0.14.8-beta.5)
+
+Operator-visible highlights:
+
+* **Embedded Storage:** new installs default H2 cache to **Fixed 32 MB** (early betas used Auto ~128 MB). Existing saved config unchanged — [[Administration-Storage]].
+* **Probes:** document `/health` as **liveness**; use `/readiness` for storage — [[Health endpoints]].
+* Central: complete child agent-group rollup pagination so group aggregates can run (#1090 / PR #1262).
+* Agent: thread profiling on JDK **virtual threads** (#1125 / PR #1191).
+* H2: default `AUTO_COMPACT_FILL_RATE` 30 for #1180 MVStore CPU (PR #1254).
+* Weaving: LocalVariableTable / stack-map locals (#1106, #721).
+* UI: Allocated memory thread-stats doc link (#630 / PR #1259).
+* Central Docker / deps: JDK **25.0.4**; Infinispan **16.0.14**.
+* Repo: `SECURITY.md` reporting policy (PR #1226).
 
 ### [0.14.8-beta.4](https://github.com/glowroot/glowroot/releases/tag/v0.14.8-beta.4) — 2026-08-02
 
