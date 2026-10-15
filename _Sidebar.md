@@ -22,6 +22,7 @@
 * [[Plugin coverage gaps]]
 * [[Batch application instrumentation]]
 * [[Administration-Storage]]
+* [[Embedded H2 upgrade]]
 * [[Administration-Web]]
 
 ## Central
@@ -59,6 +60,7 @@
 
 * [[Kubernetes]]
 * [[Health endpoints]]
+* [[Embedded H2 upgrade]]
 * [[HTTP API and export]]
 * [[What Glowroot does not do]]
 * [[Plugin coverage gaps]]
