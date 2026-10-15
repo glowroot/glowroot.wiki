@@ -12,6 +12,7 @@ This page explains **Configuration → Administration → Storage**.
 | How much **detail** history to keep on disk | **\*.capped.db** sizes (embedded only) |
 | H2 memory / I/O for the local DB | **H2 cache** (embedded; **0.14.8-beta.4+** UI — see below) |
 | Shrink or wipe local H2 data | **Maintenance** (embedded) |
+| H2 **1.x → 2.x** file format (≤0.14.4 → ≥0.14.5) | [[Embedded H2 upgrade]] (recreate; optional offline `import-script`) |
 
 Important distinctions:
 
@@ -115,7 +116,8 @@ Also:
 3. **UI “Effective” H2 cache smaller than you set?** On **0.14.8-beta.4+**, clamping (16–256 MB and ≤5% of `-Xmx`) is intentional.
 4. **Central TTL “didn’t change” in `DESCRIBE TABLE`?** Glowroot uses **per-insert** Cassandra TTL, not table `default_time_to_live`. Raising days is **not retroactive**. Prefer the Storage UI over hand `ALTER`.
 5. **H2 “Locked by another process”?** One embedded JVM per data directory — see agent install multi-dir notes.
-6. **Presets (not released yet):** open PR [#1188](https://github.com/glowroot/glowroot/pull/1188) may add **Configuration → Deployment profile** (Dev/Prod) for leaner embedded defaults — ignore until merged/released.
+6. **Upgrading from Glowroot ≤0.14.4 (H2 1.x `data.h2.db`) to ≥0.14.5 (H2 2.x `data.mv.db`)?** There is **no** in-place engine migrate — see [[Embedded H2 upgrade]].
+7. **Presets (not released yet):** open PR [#1188](https://github.com/glowroot/glowroot/pull/1188) may add **Configuration → Deployment profile** (Dev/Prod) for leaner embedded defaults — ignore until merged/released.
 
 ### Central ops extras
 
@@ -126,6 +128,7 @@ Also:
 
 ## See also
 
+- [[Embedded H2 upgrade]]
 - [Agent Installation (with Embedded Collector)](https://github.com/glowroot/glowroot/wiki/Agent-Installation-(with-Embedded-Collector))
 - [Agent Installation (for Central Collector)](https://github.com/glowroot/glowroot/wiki/Agent-Installation-(for-Central-Collector))
 - Glowroot UI: **Configuration → Administration → Storage**
