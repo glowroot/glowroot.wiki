@@ -67,6 +67,16 @@ If you run multiple managed servers on one host, add a unique `glowroot.agent.id
 
 That unique `glowroot.agent.id` creates a subdirectory under the glowroot folder (each JVM needs its own local config and log). With Central, `glowroot.properties` is often shared, so the property overrides `agent.id` from that file. `glowroot.agent.rollup.id` can be set the same way per managed server.
 
+## Module isolation (`GeneratedMethodMeta*`)
+
+If you see `ClassNotFoundException` / `NoClassDefFoundError` for `GeneratedMethodMeta*` (or related weaving types), add:
+
+```text
+-Djboss.modules.system.pkgs=org.glowroot
+```
+
+Append `org.glowroot` if the property already exists. Do **not** put `glowroot.jar` inside the EAR. Details: [[Troubleshooting Tips]] · [#1112](https://github.com/glowroot/glowroot/issues/1112).
+
 # Jetty 9 / 10+
 
 ## Jetty 9 (`start.ini`)
