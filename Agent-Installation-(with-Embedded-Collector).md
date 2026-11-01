@@ -5,7 +5,7 @@
 ## Installation
 
 1. Download and unzip the latest agent distribution from [GitHub Releases](https://github.com/glowroot/glowroot/releases)  
-   (latest stable example: [glowroot-0.14.7-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.14.7/glowroot-0.14.7-dist.zip)).  
+   (latest stable example: [glowroot-0.14.8-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.14.8/glowroot-0.14.8-dist.zip)).  
    **Use the Releases `*-dist.zip`**, not a jar built from `agent/shaded/…` (that is not the distribution layout).
 2. Add `-javaagent:path/to/glowroot.jar` to your application's JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)].  
    For executable jars, put `-javaagent:…` **before** `-jar`.

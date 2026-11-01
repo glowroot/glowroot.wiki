@@ -7,7 +7,7 @@ Central collector itself requires **Java 17+** (see [Central Collector Installat
 ## Installation
 
 1. Download and unzip the latest agent distribution from [GitHub Releases](https://github.com/glowroot/glowroot/releases)  
-   (latest stable example: [glowroot-0.14.7-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.14.7/glowroot-0.14.7-dist.zip)).
+   (latest stable example: [glowroot-0.14.8-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.14.8/glowroot-0.14.8-dist.zip)).
 
 2. Add `-javaagent:path/to/glowroot.jar` to your JVM args [[where are my application server's JVM args?](https://github.com/glowroot/glowroot/wiki/Where-are-my-application-server's-JVM-args%3F)].
 

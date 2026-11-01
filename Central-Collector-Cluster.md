@@ -57,8 +57,8 @@ Plus the [keystore properties](#secure-the-cluster-0141) on every node. Multicas
 
 Point `jgroups.configurationFile` at your own XML under the `glowroot-central` directory. See the [JGroups manual](http://www.jgroups.org/manual4/index.html#_transport_protocols) and the Glowroot templates:
 
-* [jgroups-tcp.xml](https://github.com/glowroot/glowroot/blob/v0.14.7/central/src/main/resources/jgroups-tcp.xml)
-* [jgroups-udp.xml](https://github.com/glowroot/glowroot/blob/v0.14.7/central/src/main/resources/jgroups-udp.xml)
+* [jgroups-tcp.xml](https://github.com/glowroot/glowroot/blob/v0.14.8/central/src/main/resources/jgroups-tcp.xml)
+* [jgroups-udp.xml](https://github.com/glowroot/glowroot/blob/v0.14.8/central/src/main/resources/jgroups-udp.xml)
 
 ### Secure the cluster (0.14.1+)
 

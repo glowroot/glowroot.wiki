@@ -22,7 +22,7 @@ You can install the central collector as a standalone executable jar, as a war i
 ### Option 1: Running as a standalone executable jar
 
 1. Download and unzip from [GitHub Releases](https://github.com/glowroot/glowroot/releases)  
-   (latest stable example: [glowroot-central-0.14.7-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.14.7/glowroot-central-0.14.7-dist.zip)).
+   (latest stable example: [glowroot-central-0.14.8-dist.zip](https://github.com/glowroot/glowroot/releases/download/v0.14.8/glowroot-central-0.14.8-dist.zip)).
 
 2. Configure Cassandra in `glowroot-central.properties` (`cassandra.contactPoints`, `cassandra.localDatacenter`, etc.).
 
@@ -38,7 +38,7 @@ You can install the central collector as a standalone executable jar, as a war i
 
 ### Option 2: Running in your favorite servlet container (Jakarta EE 9+)
 
-1. Download [glowroot-central-0.14.7-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.14.7/glowroot-central-0.14.7-dist.war) (Jakarta Servlet 5+).
+1. Download [glowroot-central-0.14.8-dist.war](https://github.com/glowroot/glowroot/releases/download/v0.14.8/glowroot-central-0.14.8-dist.war) (Jakarta Servlet 5+).
 
 2. Create a directory, e.g. `path/to/glowroot-central`.
 
@@ -61,7 +61,7 @@ You can install the central collector as a standalone executable jar, as a war i
               --link mycassandra:cassandra \
               --publish 0.0.0.0:4000:4000 \
               --publish 0.0.0.0:8181:8181 \
-              glowroot/glowroot-central:0.14.7
+              glowroot/glowroot-central:0.14.8
    ```
 
 Compose example: [[Central Collector with Docker]].
