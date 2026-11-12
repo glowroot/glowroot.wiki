@@ -1,7 +1,7 @@
 Narrative of **what operators should notice** when upgrading through the 0.14.x line. Each section links the matching GitHub release (full notes + `*-dist.zip`) and, where present, the auto **Full Changelog** compare.
 
-**Production today:** prefer latest **stable** — **[0.14.7](https://github.com/glowroot/glowroot/releases/tag/v0.14.7)** (2026-05-11).  
-**Pre-release tip:** **[0.14.8-beta.5](https://github.com/glowroot/glowroot/releases/tag/v0.14.8-beta.5)** (2026-09-08) — try in non-prod; see [[Administration-Storage]] (H2 cache) and [[Health endpoints]].
+**Production today:** prefer latest **stable** — **[0.14.8](https://github.com/glowroot/glowroot/releases/tag/v0.14.8)** (2026-11-08).  
+See [[Administration-Storage]] (H2 cache / reclaim) and [[Health endpoints]] (`/health` vs `/readiness`).
 
 Upgrade steps: [[Agent Upgrade]] · [[Central Collector Upgrade]].
 
@@ -18,13 +18,43 @@ Upgrade steps: [[Agent Upgrade]] · [[Central Collector Upgrade]].
 | **→ 0.14.5** | Broader **JDK 25** / modern logging stack (slf4j 2.x, Logback 1.5 fix). gRPC bump. Admin config export fix. |
 | **→ 0.14.6** | Configurable Jackson max nesting; JDK proxy identification; Platform MBeanServer wait; pool/retry hardening. |
 | **→ 0.14.7** | **Must-have if on Java 8 agent after 0.14.5:** H2 **2.2.224** (#1172). Docker entrypoint `sed` separator fix (#1171). |
-| **→ 0.14.8-beta.x** | Central Docker → JDK 25; ASM/JDK 26 weaving; Spring/JAX-RS/UI fixes; **H2 cache + reclaim chart** in Storage UI (beta.4+); **default H2 cache Fixed 32 MB** (beta.5+). **`GET /health` becomes liveness** — use `/readiness` for Cassandra/H2 probes ([[Health endpoints]]). |
+| **→ 0.14.8** | Central Docker → JDK 25; ASM/JDK 26 weaving; Spring/JAX-RS/UI fixes; **H2 cache + reclaim chart** in Storage UI; **default H2 cache Fixed 32 MB**; H2 1→2 runbook + CLI; virtual-thread profiling; WildFly `system.pkgs` docs. **`GET /health` is liveness** — use `/readiness` for Cassandra/H2 probes ([[Health endpoints]]). |
 
 Some beta tags exist only on Releases with a compare link and little/no prose — still listed below so the line is complete.
 
 ---
 
-## 0.14.8 line (pre-release)
+## 0.14.8 (latest stable)
+
+### [0.14.8](https://github.com/glowroot/glowroot/releases/tag/v0.14.8) — 2026-11-08
+
+[Full Changelog](https://github.com/glowroot/glowroot/compare/v0.14.7...v0.14.8)
+
+Operator-visible highlights (stable GA of the 0.14.8 line):
+
+* **Embedded Storage:** H2 cache UI + reclaim/analyze chart; new installs default cache to **Fixed 32 MB** — [[Administration-Storage]].
+* **Probes:** `/health` is **liveness**; use `/readiness` (or `/ready`) for storage — [[Health endpoints]].
+* **H2 1.x → 2.x:** documented recreate contract + optional `h2 upgrade-check` / `h2 import-script` — [[Embedded H2 upgrade]].
+* H2: default `AUTO_COMPACT_FILL_RATE` 30 for #1180 MVStore CPU (PR #1254).
+* Central: complete child agent-group rollup pagination (#1090 / PR #1262).
+* Agent: thread profiling on JDK **virtual threads** (#1125 / PR #1191).
+* Trace export / shared query text index scramble (#1181); embedded Jackson nesting aligned with Central (#1122).
+* Active-transaction queue WeakRef cleanup (#1110); lower default throwable frame limit (#592).
+* WildFly/EAP: document `-Djboss.modules.system.pkgs=org.glowroot` (#1112).
+* UI: Allocated memory thread-stats doc link (#630); Central JVM route cascade when agent selected (#1214).
+* Repo: `SECURITY.md` reporting policy (PR #1226).
+* Also from the beta train: Central Docker **JDK 25**, ASM for JDK 26 weaving, Spring/JAX-RS fixes — see betas below.
+
+### [0.14.8-beta.6](https://github.com/glowroot/glowroot/releases/tag/v0.14.8-beta.6) — 2026-10-19
+
+[Full Changelog](https://github.com/glowroot/glowroot/compare/v0.14.8-beta.5...v0.14.8-beta.6)
+
+* SBOM for release artifacts (#1268).
+* Embedded H2 upgrade docs + `h2 upgrade-check` / `h2 import-script` (#1243 / PR #1252, #1253).
+* Lower default throwable frame limit (#592 / PR #1256).
+* CDI decorated type lists: keep executor mixin off (#1115 / PR #1257).
+* WildFly `system.pkgs` docs (#1112 / PR #1258).
+* Central JVM otherwise cascade (PR #1214).
 
 ### [0.14.8-beta.5](https://github.com/glowroot/glowroot/releases/tag/v0.14.8-beta.5) — 2026-09-08
 
@@ -81,7 +111,7 @@ Operator-visible highlights:
 
 ---
 
-## 0.14.7 (latest stable)
+## 0.14.7
 
 ### [0.14.7](https://github.com/glowroot/glowroot/releases/tag/v0.14.7) — 2026-05-11
 
