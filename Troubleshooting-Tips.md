@@ -20,7 +20,7 @@ Older docs mentioned `collector.port` and `grpc.port`. Current agents use **`col
 ## Wrong download / “agent won’t start” after build
 
 * Use the **GitHub Releases** zip (`glowroot-*-dist.zip`), not a random jar from `agent/shaded/…`. The shaded module jar is not the distribution.
-* Prefer a **clean** current release (e.g. **0.14.7+**) if you see class-file / ASM errors on modern JDKs (`Unsupported class file major version …` on Java 21 with old agents).
+* Prefer a **clean** current release (e.g. **0.14.8+**) if you see class-file / ASM errors on modern JDKs (`Unsupported class file major version …` on Java 21 with old agents).
 * `-javaagent:…/glowroot.jar` must appear **before** `-jar` for executable jars.
 * On Windows services (Procrun): truncated Java args / odd PATH with multiple JDKs often break startup — simplify PATH and the service’s Java options.
 
