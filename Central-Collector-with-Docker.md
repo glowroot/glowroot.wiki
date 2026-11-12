@@ -1,10 +1,10 @@
-Here is a simple docker compose file to start glowroot central collector:
+Simple Docker Compose example for Glowroot central + Cassandra:
 
 ```yaml
 services:
 
   glowroot:
-    image: glowroot/glowroot-central:0.14.7
+    image: glowroot/glowroot-central:0.14.8
     ports:
       - "8181:8181/tcp"
       - "4000:4000/tcp"
@@ -32,11 +32,13 @@ volumes:
     driver: local
 ```
 
-Also, please note that for docker version below 20.10.10, it may be required to define a specific `seccomp` policy as follow for `glowroot-central`:
+Check [Docker Hub glowroot/glowroot-central tags](https://hub.docker.com/r/glowroot/glowroot-central/tags) and [GitHub Releases](https://github.com/glowroot/glowroot/releases) if you want a newer tag.
+
+For Docker versions below 20.10.10, `glowroot-central` may need:
 
 ```yaml
   security_opt:
-      - seccomp:unconfined
+    - seccomp:unconfined
 ```
 
 ## Cassandra baseline (small or shared hosts)
@@ -110,6 +112,6 @@ docker exec -it <cassandra-container> nodetool compactionstats
 docker exec -it <cassandra-container> nodetool tpstats
 ```
 
-If pending compactions climb forever, the box is undersized for the write rate — raise disk/CPU, lower Glowroot capture/retention (see Administration-Storage), or move Cassandra off the shared host.
+If pending compactions climb forever, the box is undersized for the write rate — raise disk/CPU, lower Glowroot capture/retention ([[Administration-Storage]]), or move Cassandra off the shared host.
 
-See also Central Collector Installation and Cassandra Client Configuration (Datastax driver on the Central side, not `cassandra.yaml`).
+See also [[Central Collector Installation]] and [[Cassandra Client Configuration]] (Datastax driver on the Central side, not `cassandra.yaml`).
