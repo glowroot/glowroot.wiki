@@ -1,40 +1,155 @@
-Glowroot alerts fire on metric conditions (latency, error rate, throughput, etc.) and surface as **incidents** until resolved or the condition clears.
+# Alerts and incidents
 
-## Configuration → Alerts
+Glowroot **alerts** evaluate conditions on an agent (or rollup). When a condition fires, Glowroot opens an **incident** and can notify by email / PagerDuty / Slack until the condition clears.
 
-Create and edit alert definitions here. Each alert has:
+The modern UI (`/modern/config/alert`) uses short help and links here for detail (same pattern as [[Advanced and config.json]] / [[Administration-Storage]]).
 
-- A **metric** and threshold (e.g. 95th percentile response time over a rolling window).
-- A **transaction name** filter when the alert is transaction-scoped.
+---
 
-### Transaction name must match exactly
+## Quick mental model
 
-The transaction name in the alert must **exactly match** the name Glowroot uses — often the HTTP `requestURI`, sometimes a plugin-derived name. Partial matches, wildcards, and "contains" semantics are not supported on this field. When an alert never fires, compare the configured name character-for-character with the Transactions list.
+| What you want | Where |
+| --- | --- |
+| Define “if X ≥ threshold for N minutes → notify” | **Configuration → Alerts** |
+| See what is firing now | **Incidents** |
+| SMTP host / from address | **Administration → SMTP** (not on the alert itself) |
+| PagerDuty keys / Slack webhooks | **Administration →** PagerDuty / Slack integrations |
+| Probe URLs / scripts that alerts can watch | [[Synthetic monitors]] |
+| Keep / expire stored metrics | [[Administration-Storage]] (not alert thresholds) |
 
-### Save and delete
+Glowroot has **no** built-in mute / maintenance cron. Silence via thresholds, deleting/disabling the alert, or mute on the receiver (PagerDuty, etc.).
 
-**Save after every edit** — navigating away without saving loses changes. Deleting alerts can be quirky in the UI; if delete appears to fail, refresh and confirm the alert id is gone before recreating.
+---
 
-### No cron mute window
+## Condition types
 
-Glowroot does **not** provide a built-in cron-style mute or maintenance window for alerts. To suppress noise during planned work, disable the alert temporarily or fix thresholds; external notification routing (PagerDuty, etc.) may handle silencing on the receiver side.
+| Based on | Typical use | Availability |
+| --- | --- | --- |
+| **Metric** | Response time, errors, counts, gauges | Embedded + Central |
+| **Synthetic monitor** | Probe duration / consecutive failures | **Central** (needs synthetic monitors) |
+| **Heartbeat** | Agent stopped sending heartbeats (~every 5s) | **Central** |
 
-## Synthetic alert conditions
+On Central, the New/edit form shows **Based on** (Metric / Synthetic / Heartbeat). Embedded is metric-only.
 
-Transaction metrics are not the only alert source. **Synthetic monitors** (heartbeat, multi-metric conditions) have their own alert types — see [[Synthetic monitors]] for probe setup and condition semantics.
+---
 
-## Incidents page
+## Metric alerts — field reference
 
-**Incidents** lists open and recently firing alerts: which condition breached, when it started, and linked context. Use it as the ops landing page during an outage rather than re-checking each alert definition.
+### Metric
 
-Resolved incidents drop off the open list when the metric returns below threshold (subject to evaluation interval).
+What the alert watches. Built-in groups:
 
-## SMTP (email notifications)
+| Group | Examples |
+| --- | --- |
+| **Transactions** | Average / percentile response time, breakdown timer time or count, transaction count |
+| **Errors** | Error rate (%), error count |
+| **Gauges** | Any configured gauge (`gauge:…`) — unit follows the gauge (ms, bytes, …) |
 
-Outbound email is configured under **Administration** (SMTP host, port, credentials, from address). Alerts reference notification channels configured there. If mail never arrives, verify SMTP from Administration first, then the alert's recipient list.
+### Transaction type / name
+
+For transaction-scoped metrics: pick a **transaction type**, optionally filter by **transaction name**.
+
+**Name must match exactly** — often the HTTP path / `requestURI`, sometimes a plugin name. No wildcards or “contains”. If an alert never fires, compare character-for-character with the Transactions list.
+
+### Percentile
+
+Only for **Response time (Xth percentile)** — which percentile to evaluate (e.g. 95).
+
+### Error message filter
+
+Optional on **Error count**: count only errors whose message contains this text. Wrap in `/…/` for regex.
+
+### Threshold + time period
+
+Fire when the metric over the **time period** (minutes) is **≥** the threshold (default).
+
+Units follow the metric (ms, %, count, bytes with KB/MB/GB picker, …).
+
+### Lower bound threshold
+
+When checked: fire when the metric is **≤** the threshold instead of ≥ (useful for “throughput dropped” style alerts).
+
+### Minimum transaction count
+
+For some transaction metrics: skip windows with too few transactions so noisy sparse minutes do not page you.
+
+---
+
+## Heartbeat alerts (Central)
+
+| Field | Meaning |
+| --- | --- |
+| **Time period (seconds)** | Fire if no heartbeat arrives within this window. Heartbeats are normally ~every **5** seconds. |
+
+---
+
+## Synthetic monitor alerts (Central)
+
+Requires at least one [[Synthetic monitors|synthetic monitor]].
+
+| Field | Meaning |
+| --- | --- |
+| **Synthetic monitor** | Which probe |
+| **Duration threshold (ms)** | Duration at/above this counts as a failure |
+| **Consecutive count** | Failures in a row before the alert fires |
+
+---
+
+## Severity & notification
+
+| Field | Meaning |
+| --- | --- |
+| **Severity** | critical / high / medium / low (shown on incidents) |
+| **Email addresses** | Comma-separated list on the alert |
+| **PagerDuty key** | Pick an integration key configured under Administration |
+| **Slack webhook + channels** | Webhook from Administration; channels e.g. `#alerts` |
+
+### Email never arrives?
+
+1. Fix **Administration → SMTP** first (host, auth, from).  
+2. Then check the alert's recipient list.  
+3. Check spam / corporate relay.
+
+PagerDuty / Slack options appear only after you add keys/webhooks under Administration.
+
+---
+
+## Incidents
+
+**Incidents** is the ops landing page: open (and recent) firings — which condition, when it started, context links.
+
+When the metric returns under (or over, for lower-bound) the threshold, the incident resolves and drops off the open list (subject to evaluation interval).
+
+Prefer Incidents during an outage instead of re-opening each alert definition.
+
+---
+
+## Embedded vs Central
+
+| Mode | Notes |
+| --- | --- |
+| **Embedded** | Metric alerts on that JVM; email needs local SMTP admin config. |
+| **Central** | Alerts per agent / rollup in the tree; metric + synthetic + heartbeat; shared SMTP / PagerDuty / Slack on the Central process. |
+
+---
+
+## Pitfalls
+
+| Issue | Check |
+| --- | --- |
+| Alert never fires | Exact **transaction name**; threshold/period; metric matches what you see on charts |
+| Too noisy | Raise threshold / period; use **minimum transaction count**; lower-bound only when intended |
+| Save lost | Save before navigating away |
+| Delete looks stuck | Refresh and confirm the alert is gone before recreating |
+| Want a mute window | Not in Glowroot — mute on PagerDuty/Slack or remove/disable the alert |
+
+---
 
 ## See also
 
-- [[Synthetic monitors]] — non-transaction alert conditions
-- [[Transaction tabs]] — metrics alerts typically reference
-- [[What Glowroot does not do]] — no alert muting schedules, no built-in on-call rotation
+- [[Synthetic monitors]]
+- [[Transaction tabs]]
+- [[Transaction configuration]]
+- [[Advanced and config.json]]
+- [[Administration-Storage]]
+- [[What Glowroot does not do]] — no mute schedules, no built-in on-call rotation
