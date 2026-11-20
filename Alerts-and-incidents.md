@@ -85,7 +85,7 @@ For some transaction metrics: skip windows with too few transactions so noisy sp
 
 ## Synthetic monitor alerts (Central)
 
-Requires at least one [[Synthetic monitors|synthetic monitor]].
+Requires at least one [[Synthetic-monitors]].
 
 | Field | Meaning |
 | --- | --- |
@@ -147,7 +147,7 @@ Prefer Incidents during an outage instead of re-opening each alert definition.
 
 ## See also
 
-- [[Synthetic monitors]]
+- [[Synthetic-monitors]]
 - [[Transaction tabs]]
 - [[Transaction configuration]]
 - [[Advanced and config.json]]
